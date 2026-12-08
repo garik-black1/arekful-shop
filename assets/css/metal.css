@@ -1,0 +1,68 @@
+/* 3D liquid chrome stage (Three.js) */
+.metal-stage {
+  position: relative;
+  touch-action: pan-y;
+}
+
+.metal-glow {
+  position: absolute;
+  inset: 6%;
+  z-index: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 38%, rgba(201, 247, 63, 0.34), transparent 42%),
+    radial-gradient(circle at 66% 62%, rgba(255, 107, 61, 0.24), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(110, 231, 255, 0.12), transparent 62%);
+  filter: blur(46px);
+  opacity: 0.8;
+  pointer-events: none;
+  animation: metal-breathe 8s ease-in-out infinite alternate;
+}
+
+@keyframes metal-breathe {
+  from { transform: scale(0.94); opacity: 0.7; }
+  to { transform: scale(1.05); opacity: 1; }
+}
+
+.metal-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s var(--ease);
+  pointer-events: none;
+}
+
+.metal-stage.is-ready .metal-canvas { opacity: 1; }
+
+.metal-fallback {
+  position: absolute;
+  inset: 3%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  transition: opacity 0.8s var(--ease);
+  pointer-events: none;
+}
+
+.metal-stage.is-ready .metal-fallback { opacity: 0; }
+.metal-stage.is-fallback .metal-fallback { opacity: 1; }
+
+.metal-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.65));
+}
+
+@media (max-width: 760px) {
+  .metal-fallback { inset: 0; }
+  .metal-glow { filter: blur(38px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metal-glow { animation: none; }
+}

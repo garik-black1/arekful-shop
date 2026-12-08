@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1100" width="1000" height="1100" role="img" aria-label="Демонстрационный концепт дашборда оптовых заказов">
+  <defs>
+    <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3145"/>
+      <stop offset="1" stop-color="#0d1822"/>
+    </linearGradient>
+    <linearGradient id="d2" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#c9f73f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#c9f73f" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="1100" fill="url(#d1)"/>
+  <circle cx="900" cy="140" r="220" fill="#3d7ea6" opacity="0.16"/>
+
+  <text x="70" y="92" fill="#9fc4dc" font-family="monospace" font-size="18" letter-spacing="4">DASHBOARD</text>
+  <text x="70" y="142" fill="#eaf4fa" font-family="Georgia, serif" font-size="46">Заказы в одном экране</text>
+
+  <!-- app -->
+  <rect x="70" y="190" width="860" height="800" rx="26" fill="#0f1d29" stroke="#28425a" stroke-width="2"/>
+
+  <!-- sidebar -->
+  <rect x="70" y="190" width="190" height="800" rx="26" fill="#0c1620"/>
+  <rect x="70" y="190" width="190" height="800" fill="#0c1620"/>
+  <rect x="70" y="190" width="26" height="800" rx="13" fill="#0c1620"/>
+  <text x="100" y="240" fill="#eaf4fa" font-family="Arial" font-size="15" font-weight="bold">wholesale</text>
+  <g font-family="Arial" font-size="12">
+    <rect x="94" y="280" width="142" height="36" rx="9" fill="#1b3145"/>
+    <text x="114" y="303" fill="#c9f73f">Заказы</text>
+    <text x="114" y="348" fill="#7d94a6">Клиенты</text>
+    <text x="114" y="388" fill="#7d94a6">Склад</text>
+    <text x="114" y="428" fill="#7d94a6">Отчёты</text>
+    <text x="114" y="468" fill="#7d94a6">Настройки</text>
+  </g>
+  <rect x="94" y="900" width="142" height="44" rx="12" fill="#16283a"/>
+  <text x="114" y="928" fill="#9fc4dc" font-family="Arial" font-size="11">Менеджер</text>
+
+  <!-- header -->
+  <text x="296" y="244" fill="#eaf4fa" font-family="Arial" font-size="22" font-weight="bold">Заказы</text>
+  <text x="296" y="270" fill="#7d94a6" font-family="Arial" font-size="12">Сегодня · 14 активных</text>
+  <rect x="690" y="222" width="210" height="42" rx="21" fill="#1b3145"/>
+  <text x="712" y="248" fill="#7d94a6" font-family="Arial" font-size="12">Поиск по номеру…</text>
+
+  <!-- kpi -->
+  <g>
+    <rect x="296" y="300" width="188" height="112" rx="16" fill="#16283a"/>
+    <text x="316" y="330" fill="#7d94a6" font-family="Arial" font-size="10" letter-spacing="1">НОВЫЕ</text>
+    <text x="316" y="374" fill="#eaf4fa" font-family="Georgia, serif" font-size="38">12</text>
+    <text x="316" y="394" fill="#c9f73f" font-family="Arial" font-size="10">+4 за день</text>
+
+    <rect x="500" y="300" width="188" height="112" rx="16" fill="#16283a"/>
+    <text x="520" y="330" fill="#7d94a6" font-family="Arial" font-size="10" letter-spacing="1">В РАБОТЕ</text>
+    <text x="520" y="374" fill="#eaf4fa" font-family="Georgia, serif" font-size="38">26</text>
+    <text x="520" y="394" fill="#9fc4dc" font-family="Arial" font-size="10">8 сегодня</text>
+
+    <rect x="704" y="300" width="196" height="112" rx="16" fill="#c9f73f"/>
+    <text x="724" y="330" fill="#4d5f1c" font-family="Arial" font-size="10" letter-spacing="1">ВЫРУЧКА</text>
+    <text x="724" y="374" fill="#11120e" font-family="Georgia, serif" font-size="34">1,84 млн</text>
+    <text x="724" y="394" fill="#4d5f1c" font-family="Arial" font-size="10">за месяц</text>
+  </g>
+
+  <!-- chart -->
+  <rect x="296" y="436" width="604" height="242" rx="16" fill="#16283a"/>
+  <text x="316" y="468" fill="#7d94a6" font-family="Arial" font-size="10" letter-spacing="1">ДИНАМИКА ЗАКАЗОВ</text>
+  <path d="M316 636 L370 610 L424 620 L478 574 L532 588 L586 540 L640 556 L694 512 L748 528 L802 486 L856 500" fill="none" stroke="#c9f73f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M316 636 L370 610 L424 620 L478 574 L532 588 L586 540 L640 556 L694 512 L748 528 L802 486 L856 500 L856 652 L316 652 Z" fill="url(#d2)"/>
+  <g stroke="#28425a" stroke-width="1" opacity="0.5">
+    <line x1="316" y1="478" x2="880" y2="478"/>
+    <line x1="316" y1="530" x2="880" y2="530"/>
+    <line x1="316" y1="582" x2="880" y2="582"/>
+    <line x1="316" y1="634" x2="880" y2="634"/>
+  </g>
+
+  <!-- table -->
+  <rect x="296" y="702" width="604" height="252" rx="16" fill="#16283a"/>
+  <g fill="#7d94a6" font-family="Arial" font-size="9">
+    <text x="316" y="730" letter-spacing="1">№</text>
+    <text x="378" y="730" letter-spacing="1">КЛИЕНТ</text>
+    <text x="560" y="730" letter-spacing="1">СУММА</text>
+    <text x="690" y="730" letter-spacing="1">СТАТУС</text>
+    <text x="812" y="730" letter-spacing="1">ДАТА</text>
+  </g>
+  <g stroke="#22384a" stroke-width="1">
+    <line x1="316" y1="744" x2="880" y2="744"/>
+    <line x1="316" y1="800" x2="880" y2="800"/>
+    <line x1="316" y1="856" x2="880" y2="856"/>
+    <line x1="316" y1="912" x2="880" y2="912"/>
+  </g>
+  <g font-family="Arial" font-size="11" fill="#eaf4fa">
+    <text x="316" y="776">1042</text><text x="378" y="776">ООО «Север»</text><text x="560" y="776">128 400 ₽</text><text x="690" y="776">Оплачен</text><text x="812" y="776">12.05</text>
+    <text x="316" y="832">1041</text><text x="378" y="832">ИП Волков</text><text x="560" y="832">64 900 ₽</text><text x="690" y="832">Сборка</text><text x="812" y="832">12.05</text>
+    <text x="316" y="888">1040</text><text x="378" y="888">Кофейня №7</text><text x="560" y="888">31 200 ₽</text><text x="690" y="888">Новый</text><text x="812" y="888">11.05</text>
+  </g>
+  <g>
+    <rect x="684" y="760" width="74" height="20" rx="10" fill="#1f4a35"/>
+    <rect x="684" y="816" width="74" height="20" rx="10" fill="#3c3a1c"/>
+    <rect x="684" y="872" width="74" height="20" rx="10" fill="#2c3f52"/>
+  </g>
+
+  <text x="70" y="1050" fill="#9fc4dc" font-family="monospace" font-size="12" letter-spacing="3">РОЛИ · СТАТУСЫ · ОТЧЁТЫ · ЭКСПОРТ</text>
+</svg>

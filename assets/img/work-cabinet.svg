@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1100" width="1000" height="1100" role="img" aria-label="Демонстрационный концепт личного кабинета автосервиса">
+  <defs>
+    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2ede3"/>
+      <stop offset="1" stop-color="#ddd4c2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="1100" fill="url(#c1)"/>
+  <circle cx="880" cy="1000" r="280" fill="#d95b33" opacity="0.08"/>
+  <circle cx="100" cy="140" r="200" fill="#ffffff" opacity="0.35"/>
+
+  <text x="70" y="92" fill="#d95b33" font-family="monospace" font-size="18" letter-spacing="4">CLIENT PORTAL</text>
+  <text x="70" y="142" fill="#11120e" font-family="Georgia, serif" font-size="46">Клиент видит статус</text>
+
+  <!-- window -->
+  <rect x="70" y="190" width="860" height="800" rx="28" fill="#11120e"/>
+
+  <!-- header -->
+  <text x="112" y="248" fill="#ede8de" font-family="Georgia, serif" font-size="24">service.cab</text>
+  <circle cx="852" cy="240" r="18" fill="#c9f73f"/>
+  <text x="852" y="246" text-anchor="middle" fill="#11120e" font-family="Arial" font-size="12" font-weight="bold">А</text>
+
+  <!-- car card -->
+  <rect x="112" y="290" width="776" height="170" rx="20" fill="#1d1e18"/>
+  <text x="140" y="326" fill="#8a8c7a" font-family="monospace" font-size="10" letter-spacing="2">ВАШ АВТОМОБИЛЬ</text>
+  <text x="140" y="368" fill="#ede8de" font-family="Georgia, serif" font-size="34">Volkswagen Tiguan</text>
+  <text x="140" y="398" fill="#8a8c7a" font-family="Arial" font-size="12">А 123 ВС · 2019 · 84 200 км</text>
+  <rect x="700" y="320" width="160" height="52" rx="26" fill="#c9f73f"/>
+  <text x="780" y="352" text-anchor="middle" fill="#11120e" font-family="Arial" font-size="12" font-weight="bold">Записаться</text>
+  <text x="700" y="398" fill="#8a8c7a" font-family="Arial" font-size="10">следующее ТО через 1 800 км</text>
+
+  <!-- status -->
+  <text x="112" y="510" fill="#8a8c7a" font-family="monospace" font-size="10" letter-spacing="2">ТЕКУЩИЙ РЕМОНТ · ЗАКАЗ-НАРЯД №2841</text>
+  <rect x="112" y="528" width="776" height="150" rx="20" fill="#1d1e18"/>
+  <g>
+    <circle cx="160" cy="580" r="14" fill="#c9f73f"/>
+    <path d="M153 580l5 5 9-10" stroke="#11120e" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="190" y="572" width="230" height="8" rx="4" fill="#c9f73f"/>
+    <rect x="190" y="590" width="140" height="6" rx="3" fill="#3a3c2e"/>
+    <text x="190" y="622" fill="#8a8c7a" font-family="Arial" font-size="10">Диагностика · 12 мая</text>
+
+    <line x1="270" y1="580" x2="420" y2="580" stroke="#3a3c2e" stroke-width="2"/>
+
+    <circle cx="440" cy="580" r="14" fill="#c9f73f"/>
+    <circle cx="440" cy="580" r="6" fill="#11120e"/>
+    <rect x="470" y="572" width="200" height="8" rx="4" fill="#c9f73f"/>
+    <rect x="470" y="590" width="120" height="6" rx="3" fill="#3a3c2e"/>
+    <text x="470" y="622" fill="#8a8c7a" font-family="Arial" font-size="10">Ремонт · сегодня</text>
+
+    <line x1="550" y1="580" x2="700" y2="580" stroke="#3a3c2e" stroke-width="2"/>
+
+    <circle cx="720" cy="580" r="14" fill="#1d1e18" stroke="#3a3c2e" stroke-width="2"/>
+    <rect x="750" y="572" width="120" height="8" rx="4" fill="#3a3c2e"/>
+    <text x="750" y="622" fill="#8a8c7a" font-family="Arial" font-size="10">Выдача · 14 мая</text>
+  </g>
+  <text x="112" y="712" fill="#c9f73f" font-family="Arial" font-size="12">Готовность 60% · мастер позвонит за час до выдачи</text>
+
+  <!-- history -->
+  <text x="112" y="766" fill="#8a8c7a" font-family="monospace" font-size="10" letter-spacing="2">ИСТОРИЯ РАБОТ</text>
+  <g font-family="Arial" font-size="12" fill="#ede8de">
+    <rect x="112" y="782" width="776" height="48" rx="12" fill="#1d1e18"/>
+    <text x="136" y="812">Замена масла и фильтров</text>
+    <text x="620" y="812" fill="#8a8c7a">12.02.2026</text>
+    <text x="770" y="812" fill="#c9f73f">4 800 ₽</text>
+
+    <rect x="112" y="840" width="776" height="48" rx="12" fill="#1d1e18"/>
+    <text x="136" y="870">Тормозные колодки, передняя ось</text>
+    <text x="620" y="870" fill="#8a8c7a">18.11.2025</text>
+    <text x="770" y="870" fill="#c9f73f">7 200 ₽</text>
+
+    <rect x="112" y="898" width="776" height="48" rx="12" fill="#1d1e18"/>
+    <text x="136" y="928">Диагностика подвески</text>
+    <text x="620" y="928" fill="#8a8c7a">03.08.2025</text>
+    <text x="770" y="928" fill="#c9f73f">1 500 ₽</text>
+  </g>
+
+  <text x="70" y="1045" fill="#6d675c" font-family="monospace" font-size="12" letter-spacing="3">СТАТУС · ИСТОРИЯ · ЗАПИСЬ · ДОКУМЕНТЫ</text>
+</svg>

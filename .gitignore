@@ -1,0 +1,6 @@
+# служебное
+shots/
+.chrome*/
+*.log
+.DS_Store
+Thumbs.db

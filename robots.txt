@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://garik-black1.github.io/arekful-shop/sitemap.xml

@@ -1,0 +1,134 @@
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero__top">
+      <p class="label"><span class="label__dot"></span>Контакты</p>
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="./index.html">Главная</a><span>/</span><span>Контакты</span>
+      </nav>
+    </div>
+    <h1 class="page-hero__title" data-split>
+      <span class="split-line"><span>Расскажите</span></span>
+      <span class="split-line"><span>о <em>задаче</em></span></span>
+    </h1>
+    <div class="page-hero__grid">
+      <div class="page-hero__text">
+        <p class="lead">Двух-трёх предложений достаточно, чтобы понять контекст. Ответим в течение рабочего дня, обычно — быстрее. Если задача не наша, скажем прямо и подскажем, к кому пойти.</p>
+        <div class="page-hero__meta">
+          <span>Ответ в рабочий день</span>
+          <span>Без обязательств</span>
+          <span>Смета за 1 день</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="form">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-form-wrap" data-reveal>
+        <form class="form" data-lead-form novalidate>
+          <div class="form__row">
+            <div class="field" data-field="name">
+              <label class="field__label" for="lead-name">Как вас зовут <b>*</b></label>
+              <input class="input" id="lead-name" name="name" type="text" autocomplete="name" placeholder="Имя" required>
+              <span class="field__error">Напишите, как к вам обращаться</span>
+            </div>
+            <div class="field" data-field="contact">
+              <label class="field__label" for="lead-contact">Связь <b>*</b></label>
+              <input class="input" id="lead-contact" name="contact" type="text" autocomplete="username" placeholder="Telegram, телефон или e-mail" required>
+              <span class="field__error">Оставьте Telegram, телефон или почту</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="lead-service">Что интересует</label>
+            <select class="select" id="lead-service" name="service" data-form-service>
+              <option value="">Пока не знаю — нужен совет</option>
+            </select>
+            <span class="field__hint">Можно выбрать ориентир, а детали обсудим в переписке.</span>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Бюджет <span style="opacity:.6">(необязательно)</span></span>
+            <div class="chips" data-form-budgets></div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="lead-message">
+              <span>Задача</span>
+              <span data-message-count>0 / 600</span>
+            </label>
+            <textarea class="textarea" id="lead-message" name="message" maxlength="600" placeholder="Например: нужен бот записи для барбершопа, 2 мастера, услуги и цены уже есть. Хотим запустить за неделю."></textarea>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" name="consent" required>
+            <span>Согласен на обработку персональных данных и принимаю <a href="./privacy.html">политику конфиденциальности</a>.</span>
+          </label>
+
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="lead-company">Компания</label>
+            <input id="lead-company" type="text" name="company" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form__status" data-form-status role="status" aria-live="polite"></div>
+
+          <div class="form__foot">
+            <button class="btn btn--dark btn--lg" type="submit">
+              <span>Отправить заявку</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+            </button>
+            <p class="form__note">Нажимая кнопку, вы соглашаетесь с политикой. Не передаём данные третьим лицам.</p>
+          </div>
+
+          <p class="form__demo" data-form-demo hidden>Демо-сборка: заявка сохраняется в браузере. Приём заявок подключается перед запуском.</p>
+        </form>
+      </div>
+
+      <aside class="contact-aside">
+        <div class="contact-card" data-reveal>
+          <p class="label"><span class="label__dot"></span>Что дальше</p>
+          <h3>Три шага до сметы</h3>
+          <ul class="contact-points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Читаем заявку и задаём 2–3 уточняющих вопроса.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Созваниваемся на 15 минут или обсуждаем в переписке.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Присылаем смету: состав, цена, срок. Без обязательств.</span></li>
+          </ul>
+        </div>
+
+        <div class="contact-card" data-reveal>
+          <p class="label"><span class="label__dot label__dot--clay"></span>Быстрее всего</p>
+          <h3>Telegram</h3>
+          <p>Прямой канал для коротких вопросов и быстрых ответов. Ссылка появится здесь после запуска — пока используйте форму.</p>
+          <a class="btn btn--dark btn--sm" href="#lead-name" data-telegram>
+            <svg class="icon" aria-hidden="true"><use href="#i-telegram"></use></svg>
+            <span>Написать в Telegram</span>
+          </a>
+        </div>
+
+        <div class="contact-card" data-reveal>
+          <p class="label"><span class="label__dot"></span>Режим</p>
+          <h3>Рабочие часы</h3>
+          <p>Пн–Пт, 10:00–19:00 МСК. Заявки принимаем круглосуточно — ответим в ближайший рабочий день.</p>
+          <p class="contact-note">Реквизиты и договор — по запросу. Работаем с самозанятыми и ИП.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2 class="cta-band__title">Есть <em>идея</em>?</h2>
+        <p class="cta-band__sub">Иногда достаточно одного сообщения, чтобы понять, с чего начать. Напишите — не съедим.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--acid btn--lg" href="#form"><span>К форме</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a class="btn btn--ghost-light btn--lg" href="./prices.html"><span>Смотреть цены</span></a>
+      </div>
+    </div>
+  </div>
+</section>

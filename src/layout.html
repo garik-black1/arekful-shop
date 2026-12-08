@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+{{> head}}
+</head>
+<body data-page="{{page}}">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  {{> sprite}}
+  <div class="preloader" data-preloader aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__brand">arekful<span>_</span>shop</span>
+      <span class="preloader__count" data-preloader-count>00</span>
+    </div>
+    <div class="preloader__bar"><i></i></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" data-cursor aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+
+  {{> header}}
+
+  <main id="main">
+{{content}}
+  </main>
+
+  {{> footer}}
+  {{> modal}}
+
+  <script src="./assets/js/config.js" defer></script>
+  <script src="./assets/js/data.js" defer></script>
+  <script src="./assets/js/effects.js" defer></script>
+  <script src="./assets/js/ui.js" defer></script>
+  <script src="./assets/js/main.js" defer></script>
+  <script type="importmap">
+    { "imports": { "three": "./assets/js/vendor/three.module.js" } }
+  </script>
+  <script type="module" src="./assets/js/metal.js"></script>
+</body>
+</html>

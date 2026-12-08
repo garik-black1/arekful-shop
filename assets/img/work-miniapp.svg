@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1100" width="1000" height="1100" role="img" aria-label="Демонстрационный концепт Telegram Mini App кофейни">
+  <defs>
+    <linearGradient id="m1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8ff58"/>
+      <stop offset="1" stop-color="#a9d92b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="1100" fill="url(#m1)"/>
+  <circle cx="880" cy="940" r="320" fill="#11120e" opacity="0.06"/>
+  <circle cx="80" cy="120" r="180" fill="#ffffff" opacity="0.18"/>
+
+  <text x="70" y="92" fill="#11120e" font-family="monospace" font-size="18" letter-spacing="4">TELEGRAM MINI APP</text>
+  <text x="70" y="142" fill="#11120e" font-family="Georgia, serif" font-size="46">Кофейня в кармане</text>
+
+  <!-- app window -->
+  <rect x="150" y="190" width="700" height="860" rx="40" fill="#11120e"/>
+  <rect x="150" y="190" width="700" height="96" rx="40" fill="#191a14"/>
+  <rect x="150" y="246" width="700" height="40" fill="#191a14"/>
+  <text x="196" y="238" fill="#ede8de" font-family="Arial" font-size="21" font-weight="bold">coffee.</text>
+  <circle cx="782" cy="238" r="22" fill="#c9f73f"/>
+  <path d="M774 238h16M782 230v16" stroke="#11120e" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- category chips -->
+  <g font-family="Arial" font-size="13">
+    <rect x="186" y="316" width="108" height="42" rx="21" fill="#c9f73f"/>
+    <text x="240" y="343" text-anchor="middle" fill="#11120e" font-weight="bold">Кофе</text>
+    <rect x="306" y="316" width="120" height="42" rx="21" fill="#23241c"/>
+    <text x="366" y="343" text-anchor="middle" fill="#a8aa98">Не кофе</text>
+    <rect x="438" y="316" width="96" height="42" rx="21" fill="#23241c"/>
+    <text x="486" y="343" text-anchor="middle" fill="#a8aa98">Еда</text>
+    <rect x="546" y="316" width="112" height="42" rx="21" fill="#23241c"/>
+    <text x="602" y="343" text-anchor="middle" fill="#a8aa98">Десерты</text>
+  </g>
+
+  <!-- product cards -->
+  <rect x="186" y="384" width="300" height="300" rx="26" fill="#1d1e17"/>
+  <circle cx="336" cy="500" r="66" fill="#2c2d22"/>
+  <circle cx="336" cy="500" r="46" fill="#6b4a2a"/>
+  <path d="M312 500c0-18 12-30 24-30s24 12 24 30" stroke="#d9b48a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <text x="210" y="606" fill="#ede8de" font-family="Arial" font-size="16" font-weight="bold">Флэт уайт</text>
+  <text x="210" y="632" fill="#8a8c7a" font-family="Arial" font-size="12">250 мл · овсяное</text>
+  <text x="210" y="664" fill="#c9f73f" font-family="Arial" font-size="16" font-weight="bold">240 ₽</text>
+
+  <rect x="502" y="384" width="300" height="300" rx="26" fill="#1d1e17"/>
+  <circle cx="652" cy="500" r="66" fill="#2c2d22"/>
+  <rect x="620" y="464" width="64" height="76" rx="10" fill="#c9f73f"/>
+  <rect x="634" y="452" width="36" height="16" rx="6" fill="#ede8de"/>
+  <text x="526" y="606" fill="#ede8de" font-family="Arial" font-size="16" font-weight="bold">Раф ванильный</text>
+  <text x="526" y="632" fill="#8a8c7a" font-family="Arial" font-size="12">350 мл · сливки</text>
+  <text x="526" y="664" fill="#c9f73f" font-family="Arial" font-size="16" font-weight="bold">280 ₽</text>
+
+  <!-- cart -->
+  <rect x="186" y="718" width="616" height="118" rx="24" fill="#1d1e17" stroke="#34362a"/>
+  <text x="210" y="754" fill="#8a8c7a" font-family="Arial" font-size="11" letter-spacing="2">ВАШ ЗАКАЗ</text>
+  <text x="210" y="786" fill="#ede8de" font-family="Arial" font-size="15">2 позиции · самовывоз</text>
+  <text x="210" y="812" fill="#8a8c7a" font-family="Arial" font-size="12">14:20–14:35</text>
+  <rect x="560" y="746" width="218" height="62" rx="31" fill="#c9f73f"/>
+  <text x="669" y="784" text-anchor="middle" fill="#11120e" font-family="Arial" font-size="15" font-weight="bold">Оплатить 520 ₽</text>
+
+  <!-- bottom nav -->
+  <g fill="#565848">
+    <circle cx="250" cy="906" r="9"/>
+    <circle cx="416" cy="906" r="9"/>
+    <circle cx="582" cy="906" r="9"/>
+    <circle cx="748" cy="906" r="9"/>
+  </g>
+  <circle cx="250" cy="906" r="9" fill="#c9f73f"/>
+
+  <text x="70" y="1010" fill="#3d4a12" font-family="monospace" font-size="12" letter-spacing="3">МЕНЮ · КОРЗИНА · ОПЛАТА · САМОВЫВОЗ</text>
+</svg>

@@ -1,0 +1,64 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  document.documentElement.classList.add('js');
+  if (new URLSearchParams(location.search).has('static')) {
+    document.documentElement.classList.add('is-static');
+  }
+</script>
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="theme-color" content="{{themeColor}}">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arekful_shop — IT-студия для малого бизнеса">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="twitter:image" content="{{ogImage}}">
+
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/base.css">
+<link rel="stylesheet" href="./assets/css/components.css">
+<link rel="stylesheet" href="./assets/css/pages.css">
+<link rel="stylesheet" href="./assets/css/theme.css">
+<link rel="stylesheet" href="./assets/css/metal.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Arekful_shop",
+  "url": "{{canonical}}",
+  "image": "{{ogImage}}",
+  "description": "IT-студия для малого бизнеса: Telegram-боты, Mini Apps, сайты и веб-приложения, автоматизация, CRM-интеграции и AI-решения.",
+  "areaServed": { "@type": "Country", "name": "Россия" },
+  "priceRange": "6000–20000 ₽",
+  "knowsLanguage": "ru",
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Разработка Telegram-ботов" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram Mini Apps" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Сайты и веб-приложения" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Автоматизация бизнес-процессов" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CRM-интеграции" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI-решения для бизнеса" } }
+  ]
+}
+</script>
