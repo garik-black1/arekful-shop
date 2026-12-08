@@ -1,0 +1,53 @@
+name: Deploy to GitHub Pages
+
+# Автоматическая публикация: любой push в main → сборка → проверка → выкладка.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Сборка страниц из src/
+        run: node tools/build.mjs
+
+      - name: Проверка ссылок, якорей и разметки
+        run: node tools/check.mjs
+
+      - name: Подготовка Pages
+        uses: actions/configure-pages@v5
+
+      - name: Артефакт для выкладки
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Выкладка на GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
