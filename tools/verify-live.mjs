@@ -9,7 +9,8 @@
  * Скриншоты кладёт в shots/ (в git не попадают).
  */
 import { spawn } from 'node:child_process';
-import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, openSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const arg = (name, fallback) => {
@@ -46,7 +47,9 @@ async function waitFor(fn, timeout = 15000, step = 300) {
     try {
       const v = await fn();
       if (v) return v;
-    } catch { /* retry */ }
+    } catch (err) {
+      if (err && err.fatal) throw err;
+    }
     await sleep(step);
   }
   throw new Error('timeout');
@@ -78,12 +81,18 @@ function makeClient(ws) {
   };
 }
 
+// Отдельный временный профиль на каждый запуск: старый профиль блокируется
+// и headless-Chrome молча выходит.
+const PROFILE = path.join(tmpdir(), `arekful-live-${process.pid}-${Date.now()}`);
+const CHROME_LOG = path.join(tmpdir(), `arekful-live-${process.pid}.log`);
+const chromeLogFd = openSync(CHROME_LOG, 'w');
+
 const chrome = spawn(
   CHROME,
   [
     '--headless=new',
     `--remote-debugging-port=${PORT}`,
-    `--user-data-dir=${path.join(OUT, 'chrome-profile')}`,
+    `--user-data-dir=${PROFILE}`,
     '--no-first-run',
     '--no-default-browser-check',
     '--disable-extensions',
@@ -91,12 +100,20 @@ const chrome = spawn(
     '--enable-unsafe-swiftshader',
     'about:blank',
   ],
-  { stdio: 'ignore' },
+  { stdio: ['ignore', 'ignore', chromeLogFd] },
 );
+
+let chromeExit = null;
+chrome.on('exit', (code) => { chromeExit = code; });
 
 let exitCode = 1;
 try {
   const version = await waitFor(async () => {
+    if (chromeExit !== null) {
+      const err = new Error(`chrome exited (${chromeExit}): ${readFileSync(CHROME_LOG, 'utf8').slice(-400)}`);
+      err.fatal = true;
+      throw err;
+    }
     const r = await fetch(`http://127.0.0.1:${PORT}/json/version`);
     return r.ok ? r.json() : null;
   }, 30000, 400);
@@ -228,5 +245,6 @@ try {
   console.error('PROBE FAILED:', err.message);
 } finally {
   chrome.kill();
+  try { rmSync(PROFILE, { recursive: true, force: true }); } catch { /* ignore */ }
 }
 process.exit(exitCode);
