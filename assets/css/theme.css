@@ -839,33 +839,6 @@ body::before {
    Works
    -------------------------------------------------------------------------- */
 
-.work-card {
-  background: #0b0d10;
-  border-color: var(--line);
-}
-
-.work-card:hover { border-color: rgba(201, 247, 63, 0.3); }
-
-.work-card__media { background: #050607; }
-
-.work-card__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(5, 6, 7, 0.08) 0%, rgba(5, 6, 7, 0.34) 100%);
-}
-
-.work-card__media img {
-  filter: brightness(0.88) saturate(0.92) contrast(1.02);
-}
-
-.work-card__body { background: linear-gradient(180deg, #0b0d10, #080a0c); }
-.work-card__title { color: var(--ink); }
-.work-card__desc { color: var(--muted); }
-.work-card__more { color: var(--ink-2); }
-
 .works-progress { background: var(--line); }
 .works-progress i { background: var(--acid); }
 

@@ -1,4 +1,4 @@
-<section class="page-hero">
+<section class="page-hero portfolio-intro">
   <div class="container">
     <div class="page-hero__top">
       <p class="label"><span class="label__dot"></span>Портфолио</p>
@@ -6,40 +6,13 @@
         <a href="./index.html">Главная</a><span>/</span><span>Портфолио</span>
       </nav>
     </div>
-    <h1 class="page-hero__title" data-split>
-      <span class="split-line"><span>Работы,</span></span>
-      <span class="split-line"><span>которые <em>говорят</em></span></span>
-    </h1>
-    <div class="page-hero__grid">
-      <div class="page-hero__text">
-        <p class="lead">Здесь собраны демонстрационные концепты: как мы проектируем ботов, Mini Apps, сайты и интерфейсы. Реальные кейсы появятся после запуска первых проектов — и заменят эти макеты.</p>
-      </div>
-      <div class="page-hero__aside">
-        <p class="portfolio-note" style="margin:0">
-          <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
-          <span><b>Важно:</b> это не клиентские работы. Макеты созданы студией для демонстрации подхода и не содержат чужих логотипов, отзывов или данных.</span>
-        </p>
-      </div>
-    </div>
+    <h1 class="page-hero__title">Проекты <em>студии</em></h1>
+    <p class="lead">Шесть демонстрационных проектов. Переключайте экраны, чтобы увидеть, как клиент записывается, оформляет заказ или следит за ремонтом.</p>
   </div>
 </section>
 
-<section class="section section--tight">
+<section class="section section--tight portfolio-gallery">
   <div class="container">
-
-    <div class="tg-banner" data-reveal>
-      <div>
-        <h2 class="tg-banner__title">Кейсы — в Telegram-канале</h2>
-        <p class="tg-banner__text">Скоро здесь появятся разборы, экраны и заметки о запусках. А пока — демонстрационные концепты ниже: они показывают подход и уровень работ.</p>
-      </div>
-      <div class="tg-banner__actions">
-        <a class="btn btn--acid" href="#works" data-channel>
-          <svg class="icon" aria-hidden="true"><use href="#i-telegram"></use></svg>
-          <span>Смотреть в Telegram</span>
-        </a>
-      </div>
-    </div>
-
     <div class="works-toolbar">
       <div class="filters" role="group" aria-label="Фильтр работ">
         <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
@@ -49,115 +22,142 @@
         <button class="filter" type="button" data-filter="automation" aria-pressed="false">Автоматизация</button>
         <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button>
       </div>
-      <div class="works-nav">
-        <button class="works-btn works-btn--prev" type="button" data-works-prev aria-label="Предыдущая работа">
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
-        </button>
-        <button class="works-btn" type="button" data-works-next aria-label="Следующая работа">
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
-        </button>
+    </div>
+
+    <div class="project-grid" id="works">
+      <article class="work-card svc-card--bots" id="project-barber" data-work-cat="bots">
+        <div class="work-card__top"><span>01 / Telegram-бот</span><span class="svc-card__tag">Концепт</span></div>
+        <fieldset class="project-switch">
+          <legend class="visually-hidden">Экраны проекта «Запись в барбершоп»</legend>
+          <input class="visually-hidden" type="radio" name="view-barber" id="barber-a" checked>
+          <label for="barber-a">Выбор времени</label>
+          <input class="visually-hidden" type="radio" name="view-barber" id="barber-b">
+          <label for="barber-b">Подтверждение</label>
+          <div class="project-screens">
+            {{> work-barber-slots}}
+            {{> preview-bots}}
+          </div>
+        </fieldset>
+        <div class="work-card__body">
+          <h2 class="work-card__title">Запись в барбершоп</h2>
+          <p class="work-card__desc">Клиент выбирает время стрижки. Бот подтверждает запись, напоминает о визите и позволяет перенести его без звонка.</p>
+          <a class="link-arrow" href="./contacts.html?service=bots">Хочу похожий проект <span class="visually-hidden">Запись в барбершоп</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+        </div>
+      </article>
+
+      <article class="work-card svc-card--mini" id="project-coffee" data-work-cat="miniapps">
+        <div class="work-card__top"><span>02 / Telegram Mini App</span><span class="svc-card__tag">Концепт</span></div>
+        <fieldset class="project-switch">
+          <legend class="visually-hidden">Экраны проекта «Кофейня в Telegram»</legend>
+          <input class="visually-hidden" type="radio" name="view-coffee" id="coffee-a" checked>
+          <label for="coffee-a">Меню</label>
+          <input class="visually-hidden" type="radio" name="view-coffee" id="coffee-b">
+          <label for="coffee-b">Корзина</label>
+          <div class="project-screens">
+            {{> preview-miniapps}}
+            {{> work-coffee-order}}
+          </div>
+        </fieldset>
+        <div class="work-card__body">
+          <h2 class="work-card__title">Кофейня в Telegram</h2>
+          <p class="work-card__desc">Гость выбирает напитки, проверяет сумму и видит, когда можно забрать заказ. Всё внутри Telegram.</p>
+          <a class="link-arrow" href="./contacts.html?service=miniapps">Хочу похожий проект <span class="visually-hidden">Кофейня в Telegram</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+        </div>
+      </article>
+
+      <article class="work-card svc-card--nails" id="project-nails" data-work-cat="sites">
+        <div class="work-card__top"><span>03 / Сайт студии</span><span class="svc-card__tag">Концепт</span></div>
+        <fieldset class="project-switch">
+          <legend class="visually-hidden">Экраны проекта «Студия маникюра»</legend>
+          <input class="visually-hidden" type="radio" name="view-nails" id="nails-a" checked>
+          <label for="nails-a">Главная</label>
+          <input class="visually-hidden" type="radio" name="view-nails" id="nails-b">
+          <label for="nails-b">Запись</label>
+          <div class="project-screens">
+            {{> work-nail-site}}
+            {{> work-nail-booking}}
+          </div>
+        </fieldset>
+        <div class="work-card__body">
+          <h2 class="work-card__title">Студия маникюра</h2>
+          <p class="work-card__desc">На сайте можно посмотреть работу мастера, узнать цену покрытия и выбрать свободное время для визита.</p>
+          <a class="link-arrow" href="./contacts.html?service=sites">Хочу похожий проект <span class="visually-hidden">Студия маникюра</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+        </div>
+      </article>
+
+      <article class="work-card svc-card--automation" id="project-orders" data-work-cat="automation">
+        <div class="work-card__top"><span>04 / Автоматизация</span><span class="svc-card__tag">Концепт</span></div>
+        <fieldset class="project-switch">
+          <legend class="visually-hidden">Экраны проекта «Оптовые заказы»</legend>
+          <input class="visually-hidden" type="radio" name="view-orders" id="orders-a" checked>
+          <label for="orders-a">Сводка</label>
+          <input class="visually-hidden" type="radio" name="view-orders" id="orders-b">
+          <label for="orders-b">Заказ №1048</label>
+          <div class="project-screens">
+            {{> work-wholesale}}
+            {{> work-wholesale-detail}}
+          </div>
+        </fieldset>
+        <div class="work-card__body">
+          <h2 class="work-card__title">Оптовые заказы</h2>
+          <p class="work-card__desc">Менеджер видит сумму заказов за неделю и статус каждой поставки. В заказе можно проверить состав и дату отгрузки.</p>
+          <a class="link-arrow" href="./contacts.html?service=automation">Хочу похожий проект <span class="visually-hidden">Оптовые заказы</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+        </div>
+      </article>
+
+      <article class="work-card svc-card--ai" id="project-florist" data-work-cat="ai">
+        <div class="work-card__top"><span>05 / AI-ассистент</span><span class="svc-card__tag">Концепт</span></div>
+        <fieldset class="project-switch">
+          <legend class="visually-hidden">Экраны проекта «Помощник флориста»</legend>
+          <input class="visually-hidden" type="radio" name="view-florist" id="florist-a" checked>
+          <label for="florist-a">Диалог</label>
+          <input class="visually-hidden" type="radio" name="view-florist" id="florist-b">
+          <label for="florist-b">Заявка</label>
+          <div class="project-screens">
+            {{> preview-ai}}
+            {{> work-florist-lead}}
+          </div>
+        </fieldset>
+        <div class="work-card__body">
+          <h2 class="work-card__title">Помощник флориста</h2>
+          <p class="work-card__desc">Ассистент подбирает букет в пределах бюджета с учётом доставки. Флорист получает состав заказа, контакт и время.</p>
+          <a class="link-arrow" href="./contacts.html?service=ai">Хочу похожий проект <span class="visually-hidden">Помощник флориста</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+        </div>
+      </article>
+
+      <article class="work-card svc-card--custom" id="project-garage" data-work-cat="sites">
+        <div class="work-card__top"><span>06 / Личный кабинет</span><span class="svc-card__tag">Концепт</span></div>
+        <fieldset class="project-switch">
+          <legend class="visually-hidden">Экраны проекта «Кабинет автосервиса»</legend>
+          <input class="visually-hidden" type="radio" name="view-garage" id="garage-a" checked>
+          <label for="garage-a">Статус ремонта</label>
+          <input class="visually-hidden" type="radio" name="view-garage" id="garage-b">
+          <label for="garage-b">История ТО</label>
+          <div class="project-screens">
+            {{> preview-custom}}
+            {{> work-garage-history}}
+          </div>
+        </fieldset>
+        <div class="work-card__body">
+          <h2 class="work-card__title">Кабинет автосервиса</h2>
+          <p class="work-card__desc">Владелец машины видит текущий этап ремонта, время выдачи и стоимость работ за прошлые визиты.</p>
+          <a class="link-arrow" href="./contacts.html?service=custom">Хочу похожий проект <span class="visually-hidden">Кабинет автосервиса</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="tg-banner" data-reveal>
+      <div>
+        <h2 class="tg-banner__title">Кейсы — в Telegram-канале</h2>
+        <p class="tg-banner__text">Здесь появятся разборы клиентских проектов и заметки о запусках.</p>
+      </div>
+      <div class="tg-banner__actions">
+        <a class="btn btn--acid" href="#works" data-channel>
+          <svg class="icon" aria-hidden="true"><use href="#i-telegram"></use></svg>
+          <span>Смотреть в Telegram</span>
+        </a>
       </div>
     </div>
-
-    <div class="works no-scrollbar" id="works" data-works tabindex="0" aria-label="Демонстрационные концепты">
-      <article class="work-card" data-work-cat="bots">
-        <div class="work-card__media">
-          <span class="work-card__badge tag tag--acid">демо-концепт</span>
-          <img src="./assets/img/work-bot.svg" width="1000" height="1100" alt="Демо-концепт Telegram-бота записи: экран выбора услуги и времени" loading="lazy" decoding="async">
-        </div>
-        <div class="work-card__body">
-          <p class="mono" style="color:var(--muted)">Telegram-бот · запись</p>
-          <h2 class="work-card__title">Бот записи для барбершопа</h2>
-          <p class="work-card__desc">Клиент выбирает услугу и свободный слот, получает подтверждение и напоминание. Администратор видит запись в таблице.</p>
-          <div class="work-card__foot">
-            <div class="tags"><span class="tag">Запись</span><span class="tag">Напоминания</span></div>
-          </div>
-          <a class="link-arrow" href="./contacts.html?service=bots" style="margin-top:6px">Хочу похожий проект <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
-        </div>
-      </article>
-
-      <article class="work-card" data-work-cat="miniapps">
-        <div class="work-card__media">
-          <span class="work-card__badge tag tag--acid">демо-концепт</span>
-          <img src="./assets/img/work-miniapp.svg" width="1000" height="1100" alt="Демо-концепт Telegram Mini App кофейни: меню и корзина" loading="lazy" decoding="async">
-        </div>
-        <div class="work-card__body">
-          <p class="mono" style="color:var(--muted)">Mini App · каталог</p>
-          <h2 class="work-card__title">Кофейня внутри Telegram</h2>
-          <p class="work-card__desc">Меню с категориями, карточка напитка, корзина и самовывоз. Всё в одном окне, без установки приложения и регистрации.</p>
-          <div class="work-card__foot">
-            <div class="tags"><span class="tag">Меню</span><span class="tag">Корзина</span><span class="tag">Оплата</span></div>
-          </div>
-          <a class="link-arrow" href="./contacts.html?service=miniapps" style="margin-top:6px">Хочу похожий проект <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
-        </div>
-      </article>
-
-      <article class="work-card" data-work-cat="sites">
-        <div class="work-card__media">
-          <span class="work-card__badge tag tag--acid">демо-концепт</span>
-          <img src="./assets/img/work-site.svg" width="1000" height="1100" alt="Демо-концепт сайта студии маникюра с формой записи" loading="lazy" decoding="async">
-        </div>
-        <div class="work-card__body">
-          <p class="mono" style="color:var(--muted)">Сайт · запись</p>
-          <h2 class="work-card__title">Сайт студии маникюра</h2>
-          <p class="work-card__desc">Портфолио, прайс и запись в два клика. Основной сценарий — с телефона, поэтому кнопка записи всегда под рукой.</p>
-          <div class="work-card__foot">
-            <div class="tags"><span class="tag">Лендинг</span><span class="tag">Прайс</span><span class="tag">Запись</span></div>
-          </div>
-          <a class="link-arrow" href="./contacts.html?service=sites" style="margin-top:6px">Хочу похожий проект <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
-        </div>
-      </article>
-
-      <article class="work-card" data-work-cat="automation">
-        <div class="work-card__media">
-          <span class="work-card__badge tag tag--acid">демо-концепт</span>
-          <img src="./assets/img/work-dashboard.svg" width="1000" height="1100" alt="Демо-концепт дашборда оптовых заказов с таблицей и графиком" loading="lazy" decoding="async">
-        </div>
-        <div class="work-card__body">
-          <p class="mono" style="color:var(--muted)">Веб-приложение · автоматизация</p>
-          <h2 class="work-card__title">Дашборд оптовых заказов</h2>
-          <p class="work-card__desc">Заказы, остатки и статусы в одном экране. Вместо переписки в чатах и ручной сборки отчёта к вечеру.</p>
-          <div class="work-card__foot">
-            <div class="tags"><span class="tag">Заказы</span><span class="tag">Отчёты</span><span class="tag">Роли</span></div>
-          </div>
-          <a class="link-arrow" href="./contacts.html?service=automation" style="margin-top:6px">Хочу похожий проект <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
-        </div>
-      </article>
-
-      <article class="work-card" data-work-cat="ai">
-        <div class="work-card__media">
-          <span class="work-card__badge tag tag--acid">демо-концепт</span>
-          <img src="./assets/img/work-ai.svg" width="1000" height="1100" alt="Демо-концепт AI-ассистента: диалог и карточка заявки" loading="lazy" decoding="async">
-        </div>
-        <div class="work-card__body">
-          <p class="mono" style="color:var(--muted)">AI-сценарий · первая линия</p>
-          <h2 class="work-card__title">Ассистент первой линии</h2>
-          <p class="work-card__desc">Отвечает по базе знаний, уточняет задачу, собирает контакт и передаёт менеджеру с готовой карточкой.</p>
-          <div class="work-card__foot">
-            <div class="tags"><span class="tag">База знаний</span><span class="tag">Заявки</span><span class="tag">Передача</span></div>
-          </div>
-          <a class="link-arrow" href="./contacts.html?service=ai" style="margin-top:6px">Хочу похожий проект <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
-        </div>
-      </article>
-
-      <article class="work-card" data-work-cat="sites">
-        <div class="work-card__media">
-          <span class="work-card__badge tag tag--acid">демо-концепт</span>
-          <img src="./assets/img/work-cabinet.svg" width="1000" height="1100" alt="Демо-концепт личного кабинета автосервиса со статусом ремонта" loading="lazy" decoding="async">
-        </div>
-        <div class="work-card__body">
-          <p class="mono" style="color:var(--muted)">Личный кабинет · сервис</p>
-          <h2 class="work-card__title">Кабинет автосервиса</h2>
-          <p class="work-card__desc">История работ, статус ремонта и запись на следующий визит. Клиент не звонит, чтобы спросить «ну что там?».</p>
-          <div class="work-card__foot">
-            <div class="tags"><span class="tag">Кабинет</span><span class="tag">Статусы</span><span class="tag">Запись</span></div>
-          </div>
-          <a class="link-arrow" href="./contacts.html?service=custom" style="margin-top:6px">Хочу похожий проект <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
-        </div>
-      </article>
-    </div>
-
-    <div class="works-progress" aria-hidden="true"><i data-works-progress></i></div>
 
     <div class="case-standard" data-reveal>
       <div class="case-standard__item">

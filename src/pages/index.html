@@ -241,51 +241,33 @@
 
     <div class="works-wrap" data-reveal>
       <div class="works no-scrollbar" data-works tabindex="0" aria-label="Демонстрационные концепты работ">
-        <article class="work-card">
-          <div class="work-card__media">
-            <span class="work-card__badge tag tag--acid">демо-концепт</span>
-            <img src="./assets/img/work-bot.svg" width="1000" height="1100" alt="Демо-концепт Telegram-бота записи: выбор услуги и времени" loading="lazy" decoding="async">
-          </div>
+        <article class="work-card svc-card--bots">
+          <div class="work-card__top"><span>Telegram-бот</span><span class="svc-card__tag">Концепт</span></div>
+          <div class="project-screens">{{> work-barber-slots}}</div>
           <div class="work-card__body">
-            <p class="mono" style="color:var(--muted)">Telegram-бот</p>
-            <h3 class="work-card__title">Бот записи для барбершопа</h3>
-            <p class="work-card__desc">Услуга, свободный слот, напоминание за день до визита.</p>
-            <div class="work-card__foot">
-              <span class="tag">Запись</span>
-              <span class="work-card__more">Разобрать похожий <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></span>
-            </div>
+            <h3 class="work-card__title">Запись в барбершоп</h3>
+            <p class="work-card__desc">Клиент выбирает время стрижки. Бот подтверждает запись, напоминает о визите и позволяет перенести его без звонка.</p>
+            <a class="link-arrow" href="./portfolio.html#project-barber">Смотреть проект <span class="visually-hidden">Запись в барбершоп</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
           </div>
         </article>
 
-        <article class="work-card">
-          <div class="work-card__media">
-            <span class="work-card__badge tag tag--acid">демо-концепт</span>
-            <img src="./assets/img/work-miniapp.svg" width="1000" height="1100" alt="Демо-концепт Telegram Mini App кофейни: меню и корзина" loading="lazy" decoding="async">
-          </div>
+        <article class="work-card svc-card--mini">
+          <div class="work-card__top"><span>Telegram Mini App</span><span class="svc-card__tag">Концепт</span></div>
+          <div class="project-screens">{{> work-coffee-order}}</div>
           <div class="work-card__body">
-            <p class="mono" style="color:var(--muted)">Mini App</p>
-            <h3 class="work-card__title">Кофейня внутри Telegram</h3>
-            <p class="work-card__desc">Меню, корзина и самовывоз — без установки приложения.</p>
-            <div class="work-card__foot">
-              <span class="tag">Каталог</span>
-              <span class="work-card__more">Разобрать похожий <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></span>
-            </div>
+            <h3 class="work-card__title">Кофейня в Telegram</h3>
+            <p class="work-card__desc">Гость выбирает напитки, проверяет сумму и видит, когда можно забрать заказ. Всё внутри Telegram.</p>
+            <a class="link-arrow" href="./portfolio.html#project-coffee">Смотреть проект <span class="visually-hidden">Кофейня в Telegram</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
           </div>
         </article>
 
-        <article class="work-card">
-          <div class="work-card__media">
-            <span class="work-card__badge tag tag--acid">демо-концепт</span>
-            <img src="./assets/img/work-ai.svg" width="1000" height="1100" alt="Демо-концепт AI-ассистента: диалог и карточка заявки" loading="lazy" decoding="async">
-          </div>
+        <article class="work-card svc-card--ai">
+          <div class="work-card__top"><span>AI-ассистент</span><span class="svc-card__tag">Концепт</span></div>
+          <div class="project-screens">{{> work-florist-lead}}</div>
           <div class="work-card__body">
-            <p class="mono" style="color:var(--muted)">AI-сценарий</p>
-            <h3 class="work-card__title">Ассистент первой линии</h3>
-            <p class="work-card__desc">Отвечает по базе, собирает заявку и зовёт менеджера.</p>
-            <div class="work-card__foot">
-              <span class="tag">AI</span>
-              <span class="work-card__more">Разобрать похожий <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></span>
-            </div>
+            <h3 class="work-card__title">Помощник флориста</h3>
+            <p class="work-card__desc">Ассистент подбирает букет в пределах бюджета с учётом доставки. Флорист получает состав заказа, контакт и время.</p>
+            <a class="link-arrow" href="./portfolio.html#project-florist">Смотреть проект <span class="visually-hidden">Помощник флориста</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
           </div>
         </article>
       </div>

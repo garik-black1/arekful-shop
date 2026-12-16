@@ -355,9 +355,9 @@
     on(window, 'resize', updateBar);
 
     on(track, 'pointerdown', function (e) {
-      if (e.pointerType === 'touch') return;
-      isDown = true;
       moved = 0;
+      if (e.pointerType === 'touch' || e.target.closest('a') || track.scrollWidth <= track.clientWidth) return;
+      isDown = true;
       startX = e.clientX;
       startLeft = track.scrollLeft;
       track.classList.add('is-dragging');

@@ -93,6 +93,9 @@ async function main() {
         canonical,
         ogImage: `${site.url}${site.ogImage}`,
         page: page.nav,
+        portfolioStyles: ['home', 'portfolio'].includes(page.nav)
+          ? '\n<link rel="stylesheet" href="./assets/css/portfolio.css">'
+          : '',
         year,
         siteName: site.name,
         themeColor: site.themeColor,
