@@ -465,7 +465,8 @@
   gap: var(--gutter);
   padding-block: clamp(40px, 5vw, 72px);
   border-top: 1px solid var(--line);
-  scroll-margin-top: 100px;
+  /* The root scroll padding and the section padding already clear the header. */
+  scroll-margin-top: -56px;
 }
 
 .service-block:first-of-type { border-top: 0; }

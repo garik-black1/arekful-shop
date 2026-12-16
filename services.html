@@ -40,8 +40,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/css/base.css">
 <link rel="stylesheet" href="./assets/css/components.css">
-<link rel="stylesheet" href="./assets/css/pages.css">
-<link rel="stylesheet" href="./assets/css/theme.css">
+<link rel="stylesheet" href="./assets/css/pages.css?v=cards-01">
+<link rel="stylesheet" href="./assets/css/theme.css?v=cards-01">
 <link rel="stylesheet" href="./assets/css/metal.css">
 
 <script type="application/ld+json">
@@ -231,14 +231,27 @@
         </div>
       </div>
       <div class="service-block__body">
-                <figure class="service-block__media">
-          <img src="./assets/img/photos/iphone-1600.webp"
-               srcset="./assets/img/photos/iphone-800.webp 800w, ./assets/img/photos/iphone-1600.webp 1600w"
-               sizes="(max-width: 900px) 100vw, 60vw"
-               alt="Экран смартфона с мессенджером" loading="lazy" decoding="async">
-          <figcaption>Telegram Bot / интерфейс</figcaption>
+        <figure class="service-block__media svc-card--bots">
+          <figcaption><span>Пример</span> Запись в барбершоп</figcaption>
+          <div class="svc-preview" aria-hidden="true">
+          <div class="demo-bar">
+            <svg class="icon"><use href="#i-telegram"></use></svg>
+            <div><b>Срез · Барбершоп</b><small>бот</small></div>
+            <img src="./assets/img/previews/barber.webp" width="216" height="144" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
+          <div class="barber-chat">
+            <div class="barber-chat__sent">Стрижка завтра в 18:30 <small>14:22 ✓✓</small></div>
+            <div class="barber-chat__reply">
+              <b>Вы записаны к Артёму</b>
+              18 июня, 18:30–19:15<br>
+              Мужская стрижка · 1 500 ₽
+              <span>Напомню за час до визита. <small>14:22</small></span>
+            </div>
+            <div class="barber-chat__options"><span>Перенести</span><span>Отменить запись</span></div>
+          </div>
+        </div>
         </figure>
-<p>Бот закрывает один конкретный процесс: принимает заявку, показывает меню, записывает на услугу или отправляет напоминание. Не пытаемся заменить приложение — делаем то, что реально снимает рутину.</p>
+        <p>Бот закрывает один конкретный процесс: принимает заявку, показывает меню, записывает на услугу или отправляет напоминание. Не пытаемся заменить приложение — делаем то, что реально снимает рутину.</p>
         <ul class="includes">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Приём заявок с уведомлением в Telegram</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Меню, кнопки и понятные сценарии</li>
@@ -268,14 +281,37 @@
         </div>
       </div>
       <div class="service-block__body">
-                <figure class="service-block__media">
-          <img src="./assets/img/photos/phone-1600.webp"
-               srcset="./assets/img/photos/phone-800.webp 800w, ./assets/img/photos/phone-1600.webp 1600w"
-               sizes="(max-width: 900px) 100vw, 60vw"
-               alt="Смартфон с интерфейсом Mini App" loading="lazy" decoding="async">
-          <figcaption>Mini App / мобильный интерфейс</figcaption>
+        <figure class="service-block__media svc-card--mini">
+          <figcaption><span>Пример</span> Заказ в кофейне</figcaption>
+          <div class="svc-preview coffee-preview" aria-hidden="true">
+          <div class="coffee-preview__head">
+            <svg class="icon"><use href="#i-telegram"></use></svg>
+            <b>coffee.<small>мини-приложение</small></b>
+            <svg width="25" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>
+          </div>
+          <div class="coffee-preview__menu">
+            <div>
+              <img src="./assets/img/flat-white.webp" width="600" height="400" alt="" aria-hidden="true" loading="lazy">
+              <strong>Флэт уайт</strong>
+              <span>250 мл · 240 ₽</span>
+            </div>
+            <div>
+              <img src="./assets/img/vanilla-raf.webp" width="600" height="400" alt="" aria-hidden="true" loading="lazy">
+              <strong>Раф ванильный</strong>
+              <span>350 мл · 280 ₽</span>
+            </div>
+          </div>
+          <div class="coffee-preview__pickup">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Самовывоз через 10 минут
+          </div>
+          <div class="coffee-preview__total">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h16l1 13H3zM8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            В корзине 2 напитка <b>520 ₽</b>
+          </div>
+        </div>
         </figure>
-<p>Mini App — это веб-приложение, которое открывается внутри Telegram. Клиенту не нужно ничего скачивать: он видит каталог, выбирает услугу, оставляет заявку или платит — в пару касаний.</p>
+        <p>Mini App — это веб-приложение, которое открывается внутри Telegram. Клиенту не нужно ничего скачивать: он видит каталог, выбирает услугу, оставляет заявку или платит — в пару касаний.</p>
         <ul class="includes">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Витрина услуг или товаров</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Карточки, категории и поиск</li>
@@ -305,14 +341,20 @@
         </div>
       </div>
       <div class="service-block__body">
-                <figure class="service-block__media">
-          <img src="./assets/img/photos/desk-1600.webp"
-               srcset="./assets/img/photos/desk-800.webp 800w, ./assets/img/photos/desk-1600.webp 1600w"
-               sizes="(max-width: 900px) 100vw, 60vw"
-               alt="Рабочее место с мониторами" loading="lazy" decoding="async">
-          <figcaption>Web / сайт и интерфейс</figcaption>
+        <figure class="service-block__media svc-card--sites">
+          <figcaption><span>Пример</span> Бронирование домика</figcaption>
+          <div class="svc-preview" aria-hidden="true">
+          <div class="lodge-bar"><i></i><span>Лесное · Бронирование</span><i></i></div>
+          <div class="lodge-cover">
+            <img src="./assets/img/previews/lodge.webp" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div><b>Лесное</b><svg class="icon"><use href="#i-menu"></use></svg></div>
+            <strong>Выходные<br>в соснах</strong>
+            <span>Выбрать домик <svg class="icon"><use href="#i-arrow"></use></svg></span>
+          </div>
+          <div class="lodge-dates"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg> 12–14 июля <span>2 гостя</span></div>
+        </div>
         </figure>
-<p>Сайт должен не «быть», а приводить заявки. Поэтому начинаем со структуры и оффера, а не с картинок. Собираем адаптив, проверяем на телефоне, подключаем формы и базовую аналитику.</p>
+        <p>Сайт должен не «быть», а приводить заявки. Поэтому начинаем со структуры и оффера, а не с картинок. Собираем адаптив, проверяем на телефоне, подключаем формы и базовую аналитику.</p>
         <ul class="includes">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Структура и прототип страниц</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Дизайн под ваш бренд</li>
@@ -342,14 +384,19 @@
         </div>
       </div>
       <div class="service-block__body">
-                <figure class="service-block__media">
-          <img src="./assets/img/photos/circuit-1600.webp"
-               srcset="./assets/img/photos/circuit-800.webp 800w, ./assets/img/photos/circuit-1600.webp 1600w"
-               sizes="(max-width: 900px) 100vw, 60vw"
-               alt="Печатная плата крупным планом" loading="lazy" decoding="async">
-          <figcaption>Automation / процессы</figcaption>
+        <figure class="service-block__media svc-card--automation">
+          <figcaption><span>Пример</span> Обработка заявки</figcaption>
+          <div class="svc-preview" aria-hidden="true">
+          <div class="demo-bar"><b>Заявка №1842</b><span>Выполнено</span></div>
+          <ol class="run-log">
+            <li><svg class="icon"><use href="#i-layers"></use></svg><div>Заявка с сайта<small>Замер кухни · Анна К.</small></div><time>10:14:02</time></li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/></svg><div>Запись в таблицу<small>Лист «Замеры», строка 87</small></div><time>10:14:03</time></li>
+            <li><svg class="icon"><use href="#i-mail"></use></svg><div>Письмо клиенту<small>Заявка принята</small></div><time>10:14:04</time></li>
+            <li><svg class="icon"><use href="#i-telegram"></use></svg><div>Сообщение в Telegram<small>Менеджер уведомлён</small></div><time>10:14:05</time></li>
+          </ol>
+        </div>
         </figure>
-<p>Сначала рисуем процесс как есть — с переписками, таблицами и «а я думал, ты записал». Потом убираем лишние шаги: заявка сама попадает в таблицу, клиент получает ответ, вы — уведомление.</p>
+        <p>Сначала рисуем процесс как есть — с переписками, таблицами и «а я думал, ты записал». Потом убираем лишние шаги: заявка сама попадает в таблицу, клиент получает ответ, вы — уведомление.</p>
         <ul class="includes">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Карта процесса и точек потерь</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Сценарии автоматизации</li>
@@ -379,14 +426,23 @@
         </div>
       </div>
       <div class="service-block__body">
-                <figure class="service-block__media">
-          <img src="./assets/img/photos/analytics-1600.webp"
-               srcset="./assets/img/photos/analytics-800.webp 800w, ./assets/img/photos/analytics-1600.webp 1600w"
-               sizes="(max-width: 900px) 100vw, 60vw"
-               alt="Экран с аналитикой и графиками" loading="lazy" decoding="async">
-          <figcaption>CRM / данные и воронка</figcaption>
+        <figure class="service-block__media svc-card--crm">
+          <figcaption><span>Пример</span> Сделки мебельной студии</figcaption>
+          <div class="svc-preview" aria-hidden="true">
+          <div class="demo-bar"><b>Сделки</b><small>2 сделки · 284 000 ₽</small></div>
+          <div class="sales-board">
+            <div>
+              <strong>На замере</strong>
+              <div><img src="./assets/img/previews/kitchen.webp" width="384" height="256" alt="" aria-hidden="true" loading="lazy" decoding="async"><b>Кухня из дуба</b><small>Анна К. · Сайт</small><span>186 000 ₽</span></div>
+            </div>
+            <div>
+              <strong>Счёт выставлен</strong>
+              <div><img src="./assets/img/previews/wardrobe.webp" width="384" height="256" alt="" aria-hidden="true" loading="lazy" decoding="async"><b>Шкаф в нишу</b><small>Иван П. · Бот</small><span>98 000 ₽</span></div>
+            </div>
+          </div>
+        </div>
         </figure>
-<p>Настраиваем CRM под ваш процесс, а не наоборот. Заявки с сайта и бота попадают в воронку, дубли склеиваются, менеджер видит задачу, а вы — отчёт без ручной сборки.</p>
+        <p>Настраиваем CRM под ваш процесс, а не наоборот. Заявки с сайта и бота попадают в воронку, дубли склеиваются, менеджер видит задачу, а вы — отчёт без ручной сборки.</p>
         <ul class="includes">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Аудит текущей воронки</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Поля, этапы и обязательные шаги</li>
@@ -416,14 +472,21 @@
         </div>
       </div>
       <div class="service-block__body">
-                <figure class="service-block__media">
-          <img src="./assets/img/photos/ai-1600.webp"
-               srcset="./assets/img/photos/ai-800.webp 800w, ./assets/img/photos/ai-1600.webp 1600w"
-               sizes="(max-width: 900px) 100vw, 60vw"
-               alt="Объёмные буквы AI в синем свете" loading="lazy" decoding="async">
-          <figcaption>AI / сценарий</figcaption>
+        <figure class="service-block__media svc-card--ai">
+          <figcaption><span>Пример</span> Подбор букета</figcaption>
+          <div class="svc-preview" aria-hidden="true">
+          <div class="demo-bar"><svg class="icon"><use href="#i-spark"></use></svg><b>Флора · AI-ассистент</b><i></i></div>
+          <div class="florist">
+            <div class="florist__ask">Нежный букет до 4 000 ₽. Доставите сегодня к 17:00?</div>
+            <div class="florist__answer">Да, успеем. Предлагаю розы и ранункулюсы в розовых тонах.</div>
+            <div class="florist__offer">
+              <img src="./assets/img/previews/bouquet.webp" width="360" height="240" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <div><b>«Розовое утро»</b><small>3 500 ₽ + доставка 350 ₽</small><strong>Итого 3 850 ₽</strong></div>
+            </div>
+          </div>
+        </div>
         </figure>
-<p>Подключаем ассистента к вашей базе знаний: услуги, цены, условия, частые вопросы. Он отвечает клиенту, собирает контакт и передаёт диалог менеджеру, когда вопрос выходит за рамки.</p>
+        <p>Подключаем ассистента к вашей базе знаний: услуги, цены, условия, частые вопросы. Он отвечает клиенту, собирает контакт и передаёт диалог менеджеру, когда вопрос выходит за рамки.</p>
         <ul class="includes">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Сбор и разметка базы знаний</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Сценарий диалога и тон бренда</li>
@@ -453,14 +516,22 @@
         </div>
       </div>
       <div class="service-block__body">
-                <figure class="service-block__media">
-          <img src="./assets/img/photos/code-1600.webp"
-               srcset="./assets/img/photos/code-800.webp 800w, ./assets/img/photos/code-1600.webp 1600w"
-               sizes="(max-width: 900px) 100vw, 60vw"
-               alt="Код на тёмном экране" loading="lazy" decoding="async">
-          <figcaption>Custom / разработка</figcaption>
+        <figure class="service-block__media svc-card--custom">
+          <figcaption><span>Пример</span> Кабинет автосервиса</figcaption>
+          <div class="svc-preview" aria-hidden="true">
+          <div class="demo-bar"><b>Мой автосервис</b><small>Заказ № 0482</small></div>
+          <div class="garage-visit">
+            <img src="./assets/img/previews/garage.webp" width="840" height="560" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div><b>BMW M3</b><span>ТО · 60 000 км</span></div>
+          </div>
+          <div class="garage-status">
+            <div><b>Меняем масло и фильтры</b><span>2 / 3</span></div>
+            <div class="garage-status__steps"><i></i><i></i><i></i></div>
+            <small>Можно забрать сегодня после 16:30</small>
+          </div>
+        </div>
         </figure>
-<p>Бывает, что нужного сервиса просто нет: внутренний портал, нестандартная связка, калькулятор под вашу специфику. Разбираем задачу, предлагаем минимальный рабочий вариант и собираем его.</p>
+        <p>Бывает, что нужного сервиса просто нет: внутренний портал, нестандартная связка, калькулятор под вашу специфику. Разбираем задачу, предлагаем минимальный рабочий вариант и собираем его.</p>
         <ul class="includes">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Аналитика задачи и ограничений</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Архитектура и выбор стека</li>

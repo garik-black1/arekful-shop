@@ -97,7 +97,7 @@ async function main() {
         siteName: site.name,
         themeColor: site.themeColor,
         robots: page.noindex ? 'noindex, follow' : 'index, follow',
-        content: content.trim(),
+        content: render(content.trim(), {}, partials),
       },
       partials,
     );

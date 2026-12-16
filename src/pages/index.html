@@ -132,14 +132,9 @@
     </div>
 
     <div class="svc-grid" data-reveal>
-      <a class="svc-card" href="./services.html#miniapps" data-tilt>
-        <img class="svc-card__img"
-             src="./assets/img/photos/phone-1600.webp"
-             srcset="./assets/img/photos/phone-800.webp 800w, ./assets/img/photos/phone-1600.webp 1600w"
-             sizes="(max-width: 760px) 100vw, 55vw"
-             alt="Смартфон с интерфейсом мобильного приложения"
-             loading="lazy" decoding="async">
-        <div class="svc-card__top"><span class="svc-card__num">01</span><span class="svc-card__tag">Mini Apps</span></div>
+      <a class="svc-card svc-card--mini" href="./services.html#miniapps">
+        <div class="svc-card__top"><span class="svc-card__num">01</span><span class="svc-card__tag">Пример Mini App</span></div>
+        {{> preview-miniapps}}
         <div class="svc-card__body">
           <h3 class="svc-card__title">Telegram Mini Apps</h3>
           <p class="svc-card__desc">Каталог, запись и оплата внутри Telegram — без установки приложения и регистрации.</p>
@@ -150,14 +145,9 @@
         </div>
       </a>
 
-      <a class="svc-card" href="./services.html#bots" data-tilt>
-        <img class="svc-card__img"
-             src="./assets/img/photos/iphone-1600.webp"
-             srcset="./assets/img/photos/iphone-800.webp 800w, ./assets/img/photos/iphone-1600.webp 1600w"
-             sizes="(max-width: 760px) 100vw, 45vw"
-             alt="Экран смартфона с приложениями и мессенджером"
-             loading="lazy" decoding="async">
-        <div class="svc-card__top"><span class="svc-card__num">02</span><span class="svc-card__tag">Telegram</span></div>
+      <a class="svc-card svc-card--bots" href="./services.html#bots">
+        <div class="svc-card__top"><span class="svc-card__num">02</span><span class="svc-card__tag">Пример бота</span></div>
+        {{> preview-bots}}
         <div class="svc-card__body">
           <h3 class="svc-card__title">Telegram-боты</h3>
           <p class="svc-card__desc">Заявки, запись, уведомления и админка — без переписки вручную и потерянных сообщений.</p>
@@ -168,14 +158,9 @@
         </div>
       </a>
 
-      <a class="svc-card" href="./services.html#sites" data-tilt>
-        <img class="svc-card__img"
-             src="./assets/img/photos/desk-1600.webp"
-             srcset="./assets/img/photos/desk-800.webp 800w, ./assets/img/photos/desk-1600.webp 1600w"
-             sizes="(max-width: 760px) 100vw, 33vw"
-             alt="Рабочее место с мониторами и современным сайтом"
-             loading="lazy" decoding="async">
-        <div class="svc-card__top"><span class="svc-card__num">03</span><span class="svc-card__tag">Web</span></div>
+      <a class="svc-card svc-card--sites" href="./services.html#sites">
+        <div class="svc-card__top"><span class="svc-card__num">03</span><span class="svc-card__tag">Пример сайта</span></div>
+        {{> preview-sites}}
         <div class="svc-card__body">
           <h3 class="svc-card__title">Сайты и веб‑приложения</h3>
           <p class="svc-card__desc">Лендинг, корпоративный сайт или личный кабинет — с мобильной версией и SEO-базой.</p>
@@ -186,14 +171,9 @@
         </div>
       </a>
 
-      <a class="svc-card" href="./services.html#automation" data-tilt>
-        <img class="svc-card__img"
-             src="./assets/img/photos/circuit-1600.webp"
-             srcset="./assets/img/photos/circuit-800.webp 800w, ./assets/img/photos/circuit-1600.webp 1600w"
-             sizes="(max-width: 760px) 100vw, 33vw"
-             alt="Печатная плата крупным планом"
-             loading="lazy" decoding="async">
-        <div class="svc-card__top"><span class="svc-card__num">04</span><span class="svc-card__tag">Automation</span></div>
+      <a class="svc-card svc-card--automation" href="./services.html#automation">
+        <div class="svc-card__top"><span class="svc-card__num">04</span><span class="svc-card__tag">Пример сценария</span></div>
+        {{> preview-automation}}
         <div class="svc-card__body">
           <h3 class="svc-card__title">Автоматизация бизнеса</h3>
           <p class="svc-card__desc">Убираем ручные операции: заявки, отчёты, таблицы, напоминания и двойной ввод.</p>
@@ -204,14 +184,9 @@
         </div>
       </a>
 
-      <a class="svc-card" href="./services.html#crm" data-tilt>
-        <img class="svc-card__img"
-             src="./assets/img/photos/analytics-1600.webp"
-             srcset="./assets/img/photos/analytics-800.webp 800w, ./assets/img/photos/analytics-1600.webp 1600w"
-             sizes="(max-width: 760px) 100vw, 33vw"
-             alt="Экран с аналитикой и графиками"
-             loading="lazy" decoding="async">
-        <div class="svc-card__top"><span class="svc-card__num">05</span><span class="svc-card__tag">CRM</span></div>
+      <a class="svc-card svc-card--crm" href="./services.html#crm">
+        <div class="svc-card__top"><span class="svc-card__num">05</span><span class="svc-card__tag">Пример CRM</span></div>
+        {{> preview-crm}}
         <div class="svc-card__body">
           <h3 class="svc-card__title">CRM-интеграции</h3>
           <p class="svc-card__desc">Bitrix24, amoCRM и ваши сервисы — в одной воронке без двойного ввода.</p>
@@ -222,14 +197,9 @@
         </div>
       </a>
 
-      <a class="svc-card" href="./services.html#ai" data-tilt>
-        <img class="svc-card__img"
-             src="./assets/img/photos/ai-1600.webp"
-             srcset="./assets/img/photos/ai-800.webp 800w, ./assets/img/photos/ai-1600.webp 1600w"
-             sizes="(max-width: 760px) 100vw, 50vw"
-             alt="Объёмные буквы AI в синем свете"
-             loading="lazy" decoding="async">
-        <div class="svc-card__top"><span class="svc-card__num">06</span><span class="svc-card__tag">AI</span></div>
+      <a class="svc-card svc-card--ai" href="./services.html#ai">
+        <div class="svc-card__top"><span class="svc-card__num">06</span><span class="svc-card__tag">Пример AI-ассистента</span></div>
+        {{> preview-ai}}
         <div class="svc-card__body">
           <h3 class="svc-card__title">AI-решения</h3>
           <p class="svc-card__desc">Ассистент отвечает по базе знаний, собирает заявку и передаёт менеджеру.</p>
@@ -240,14 +210,9 @@
         </div>
       </a>
 
-      <a class="svc-card" href="./services.html#custom" data-tilt>
-        <img class="svc-card__img"
-             src="./assets/img/photos/code-1600.webp"
-             srcset="./assets/img/photos/code-800.webp 800w, ./assets/img/photos/code-1600.webp 1600w"
-             sizes="(max-width: 760px) 100vw, 50vw"
-             alt="Код на тёмном экране"
-             loading="lazy" decoding="async">
-        <div class="svc-card__top"><span class="svc-card__num">07</span><span class="svc-card__tag">Custom</span></div>
+      <a class="svc-card svc-card--custom" href="./services.html#custom">
+        <div class="svc-card__top"><span class="svc-card__num">07</span><span class="svc-card__tag">Пример кабинета</span></div>
+        {{> preview-custom}}
         <div class="svc-card__body">
           <h3 class="svc-card__title">Индивидуальная разработка</h3>
           <p class="svc-card__desc">Нетиповая задача, которой нет в списке: разберём, спроектируем и соберём.</p>
