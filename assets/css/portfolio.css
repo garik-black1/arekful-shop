@@ -145,6 +145,7 @@
 .slots__times b { background: #266ba5; }
 .order .demo-bar .icon { color: #68c4ff; }
 .order .show-row { padding: 10px 12px; border-bottom: 1px solid #ffffff16; font-size: 13px; }
+.order .show-row img { height: auto; }
 .order .show-row > b { margin-left: auto; white-space: nowrap; }
 .order__pickup { padding: 11px 12px; font-size: 12px; color: #d3d2c8; }
 .order__pay { justify-content: space-between; padding: 12px; font-weight: 600; background: #393329; }
