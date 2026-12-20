@@ -528,7 +528,7 @@ body::before {
 .marquee__item::after { color: #070809; opacity: 0.5; }
 
 /* --------------------------------------------------------------------------
-   Video band / manifesto
+   Approach
    -------------------------------------------------------------------------- */
 
 .section--video {
@@ -537,26 +537,44 @@ body::before {
   display: flex;
   align-items: center;
   min-height: clamp(560px, 78vh, 820px);
-  border-block: 1px solid var(--line);
-  background: #050607;
+  border-block: 1px solid transparent;
+  background: linear-gradient(180deg, #0d0f11, #101215 38%, #0c0e10 72%, transparent 95%) no-repeat border-box;
 }
 
-.section-video {
+/* Fade the hardware detail before it reaches the copy and the statistics. */
+#approach::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.66;
-  filter: saturate(0.7) contrast(1.12) brightness(0.74);
+  top: 9%;
+  right: 0;
+  width: 58%;
+  height: 60%;
+  background: url("../img/photos/approach-module.webp") center / cover no-repeat;
+  --fade: linear-gradient(to right, transparent 16%, #000 40%),
+    linear-gradient(transparent, #000 33%, #000 65%, transparent);
+  -webkit-mask-image: var(--fade);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade);
+  mask-composite: intersect;
+  opacity: .8;
+  pointer-events: none;
 }
 
-.section-video__shade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, #070809 0%, rgba(7, 8, 9, 0.35) 30%, rgba(7, 8, 9, 0.55) 70%, #070809 100%),
-    radial-gradient(70% 60% at 50% 50%, transparent 0%, rgba(7, 8, 9, 0.7) 100%);
+@media (min-width: 761px) and (max-width: 960px) {
+  #approach::before {
+    width: 47%;
+    height: 50%;
+  }
+}
+
+@media (max-width: 760px) {
+  #approach::before {
+    top: 12px;
+    right: -8vw;
+    width: min(80vw, 390px);
+    height: 172px;
+    opacity: .58;
+  }
 }
 
 .section-video__inner {
@@ -1203,7 +1221,6 @@ body::before {
   .video-stat:last-child { border-bottom: 0; }
 
   .section--video { min-height: 0; }
-  .section-video { opacity: 0.35; }
 
   .service-block__media { padding: 14px; gap: 14px; border-radius: 18px; }
   .service-block__media figcaption { font-size: 14px; }
@@ -1218,7 +1235,6 @@ body::before {
   .sphere-globe,
   .sphere-chip { animation: none !important; }
   .svc-card { transition: none !important; }
-  .section-video { display: none; }
 }
 
 /* Static product previews shared by the homepage and the catalog. */
