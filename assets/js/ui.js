@@ -135,43 +135,64 @@
     var close = $('[data-menu-close]');
     if (!menu || !burger) return;
 
-    var lastFocused = null;
+    var back = null;
+    var background = [burger.closest('header'), $('#main'), $('footer'), $('.skip-link')].filter(Boolean);
+    var current = $('.menu__nav a[href="./' + document.body.dataset.page + '.html"]', menu);
+    if (current) current.setAttribute('aria-current', 'page');
+
+    function bindBack() {
+      var app = window.Telegram?.WebApp;
+      if (back || !menu.classList.contains('is-open') || !app?.BackButton || !app.isVersionAtLeast('6.1')) return;
+      back = app.BackButton;
+      back.onClick(closeMenu);
+      back.show();
+    }
 
     function open() {
-      lastFocused = document.activeElement;
+      menu.inert = false;
+      menu.scrollTop = 0;
       menu.classList.add('is-open');
       menu.setAttribute('aria-hidden', 'false');
       burger.setAttribute('aria-expanded', 'true');
       document.body.classList.add('is-locked');
-      var first = $('a', menu);
-      if (first) setTimeout(function () { first.focus(); }, 60);
+      close.focus({ preventScroll: true });
+      background.forEach(function (el) { el.inert = true; });
+      bindBack();
     }
 
     function closeMenu() {
-      menu.classList.remove('is-open');
-      menu.setAttribute('aria-hidden', 'true');
-      burger.setAttribute('aria-expanded', 'false');
+      if (!menu.classList.contains('is-open')) return;
+      if (back) {
+        back.offClick(closeMenu);
+        back.hide();
+        back = null;
+      }
+      background.forEach(function (el) { el.inert = false; });
       document.body.classList.remove('is-locked');
-      if (lastFocused) lastFocused.focus();
+      burger.setAttribute('aria-expanded', 'false');
+      menu.classList.remove('is-open');
+      burger.focus({ preventScroll: true });
+      menu.inert = true;
+      menu.setAttribute('aria-hidden', 'true');
     }
 
-    on(burger, 'click', function () {
-      if (menu.classList.contains('is-open')) closeMenu();
-      else open();
-    });
-
+    on(document, 'mini-ready', bindBack);
+    on(window, 'pagehide', closeMenu);
+    on(burger, 'click', open);
     on(close, 'click', closeMenu);
-
-    $$('a', menu).forEach(function (link) {
-      on(link, 'click', closeMenu);
-    });
-
+    $$('a', menu).forEach(function (link) { on(link, 'click', closeMenu); });
     on(document, 'keydown', function (e) {
-      if (e.key === 'Escape' && menu.classList.contains('is-open')) closeMenu();
+      if (!menu.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeMenu();
+      if (e.key !== 'Tab') return;
+      var last = $('.menu__tg', menu);
+      if ((e.shiftKey && document.activeElement === close) || (!e.shiftKey && document.activeElement === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : close).focus();
+      }
     });
-
     on(window, 'resize', function () {
-      if (window.innerWidth > 1100 && menu.classList.contains('is-open')) closeMenu();
+      if (window.innerWidth > 1100) closeMenu();
     });
   }
 

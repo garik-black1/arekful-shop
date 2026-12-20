@@ -95,8 +95,10 @@ async function main() {
         page: page.nav,
         cardStyles: [
           ...(['home', 'portfolio'].includes(page.nav) ? ['portfolio'] : []),
+          ...(page.nav === 'home' ? ['process'] : []),
           ...(['home', 'portfolio', 'services'].includes(page.nav) ? ['card-type'] : []),
         ].map(name => '\n<link rel="stylesheet" href="./assets/css/' + name + '.css">').join(''),
+        processScript: page.nav === 'home' ? '\n  <script src="./assets/js/process.js" defer></script>' : '',
         year,
         siteName: site.name,
         themeColor: site.themeColor,

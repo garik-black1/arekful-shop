@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="./assets/js/mini.js"></script>
 <script>
   document.documentElement.classList.add('js');
   if (new URLSearchParams(location.search).has('static')) {
@@ -44,7 +45,9 @@
 <link rel="stylesheet" href="./assets/css/theme.css?v=cards-01">
 <link rel="stylesheet" href="./assets/css/metal.css">
 <link rel="stylesheet" href="./assets/css/portfolio.css">
+<link rel="stylesheet" href="./assets/css/process.css">
 <link rel="stylesheet" href="./assets/css/card-type.css">
+<link rel="stylesheet" href="./assets/css/mini.css">
 
 <script type="application/ld+json">
 {
@@ -161,7 +164,7 @@
   </div>
 </header>
 
-<div class="menu" id="mobile-menu" data-menu aria-hidden="true">
+<div class="menu" id="mobile-menu" data-menu role="dialog" aria-modal="true" aria-label="Меню сайта" inert aria-hidden="true">
   <div class="menu__top">
     <span class="menu__label">Навигация</span>
     <button class="menu__close" type="button" data-menu-close aria-label="Закрыть меню">
@@ -602,59 +605,165 @@
   </div>
 </section>
 
-<section class="section" id="process">
+<section class="section" id="process" aria-labelledby="flow-heading">
   <div class="container">
-    <div class="process">
-      <div class="process__head">
+    <div class="flow-intro">
+      <div>
         <p class="label"><span class="label__dot label__dot--clay"></span>04 / Процесс</p>
-        <h2 class="h2" data-reveal>Пять шагов<br>без <em>сюрпризов</em></h2>
-        <p style="margin-top:18px">Вы всегда знаете, что происходит и что будет дальше. Каждый этап заканчивается результатом, который можно посмотреть.</p>
+        <h2 class="h2" id="flow-heading">Пять шагов <em>до запуска</em></h2>
       </div>
-      <div class="process__steps">
-        <div class="step" data-reveal>
-          <span class="step__num">01</span>
-          <div class="step__body">
-            <h3>Бриф — 15 минут</h3>
-            <p>Разбираем задачу и честно говорим, что имеет смысл делать, а что — нет. Без продающих скриптов.</p>
-            <div class="step__meta"><span class="tag">созвон</span><span class="tag">Telegram</span></div>
-          </div>
-        </div>
-        <div class="step" data-reveal>
-          <span class="step__num">02</span>
-          <div class="step__body">
-            <h3>Смета и план</h3>
-            <p>Фиксируем состав работ, цену и срок. Вы видите, за что платите, до начала разработки.</p>
-            <div class="step__meta"><span class="tag">фикс-цена</span><span class="tag">1 день</span></div>
-          </div>
-        </div>
-        <div class="step" data-reveal>
-          <span class="step__num">03</span>
-          <div class="step__body">
-            <h3>Прототип</h3>
-            <p>Показываем экраны и логику до кода. Правки на этом этапе дешевле всего — поэтому делаем их сразу.</p>
-            <div class="step__meta"><span class="tag">экраны</span><span class="tag">логика</span></div>
-          </div>
-        </div>
-        <div class="step" data-reveal>
-          <span class="step__num">04</span>
-          <div class="step__body">
-            <h3>Разработка</h3>
-            <p>Собираем, тестируем на реальном телефоне и показываем промежуточный результат. Не исчезаем.</p>
-            <div class="step__meta"><span class="tag">сборка</span><span class="tag">тесты</span></div>
-          </div>
-        </div>
-        <div class="step" data-reveal>
-          <span class="step__num">05</span>
-          <div class="step__body">
-            <h3>Запуск и передача</h3>
-            <p>Публикуем, передаём доступы и исходники, записываем короткую инструкцию. 30 дней остаёмся на связи.</p>
-            <div class="step__meta"><span class="tag">доступы</span><span class="tag">инструкция</span><span class="tag">гарантия</span></div>
-          </div>
-        </div>
+      <p>Посмотрите, как мы делаем магазин в Telegram для кофейни <b>coffee.</b></p>
+    </div>
+
+    <div class="flow" data-flow>
+      <div class="flow-rail" role="tablist" aria-label="Этапы работы">
+        <button type="button" role="tab" id="phase-1" aria-controls="scene-1" aria-selected="true" aria-label="1. Бриф">
+          <span class="flow-index">01</span>
+          <span class="flow-text"><b>Бриф</b><span>За 15 минут выясняем, как гости заказывают кофе. Записываем, что увидят гость и бариста.</span></span>
+        </button>
+        <button type="button" role="tab" id="phase-2" aria-controls="scene-2" aria-selected="false" aria-label="2. Смета и план" tabindex="-1">
+          <span class="flow-index">02</span>
+          <span class="flow-text"><b>Смета и план</b><span>За день готовим смету. До старта согласуем, что входит в работу, сколько она стоит и когда будет готова.</span></span>
+        </button>
+        <button type="button" role="tab" id="phase-3" aria-controls="coffee-menu" aria-selected="false" aria-label="3. Прототип" tabindex="-1">
+          <span class="flow-index">03</span>
+          <span class="flow-text"><b>Прототип</b><span>Выберите напитки и откройте корзину. Так вы проверите путь гостя до начала разработки.</span></span>
+        </button>
+        <button type="button" role="tab" id="phase-4" aria-controls="coffee-menu" aria-selected="false" aria-label="4. Разработка" tabindex="-1">
+          <span class="flow-index">04</span>
+          <span class="flow-text"><b>Разработка</b><span>Проведите по фото, чтобы сравнить прототип с готовым меню. Проверьте, как считается сумма заказа.</span></span>
+        </button>
+        <button type="button" role="tab" id="phase-5" aria-controls="coffee-menu" aria-selected="false" aria-label="5. Запуск и передача" tabindex="-1">
+          <span class="flow-index">05</span>
+          <span class="flow-text"><b>Запуск и передача</b><span>Передаём код, доступы и видеоинструкцию. Ещё 30 дней остаёмся на связи. Попробуйте собрать заказ.</span></span>
+        </button>
       </div>
+
+      <div class="flow-stage">
+        <div class="flow-screen">
+          <div class="cafe">
+            <div class="cafe-cover">
+              <strong>coffee.</strong>
+              <span data-edition>Бриф</span>
+            </div>
+            <div class="cafe-body">
+              <div class="scene brief" role="tabpanel" aria-labelledby="phase-1" id="scene-1" tabindex="0">
+                <div class="brief-head"><svg class="icon" aria-hidden="true"><use href="#i-telegram"></use></svg>Анна · Владелица кофейни</div>
+                <div class="brief-thread">
+                  <p>Утром очередь у стойки. Можно заказать кофе заранее в Telegram?</p>
+                  <p>Да. Когда гость заберёт кофе и как оплатит?</p>
+                  <p>Через 10 минут. Оплата на месте.</p>
+                  <p>Тогда сделаем меню и корзину. Бариста получит заказ в Telegram.</p>
+                </div>
+              </div>
+
+              <div class="scene estimate" role="tabpanel" aria-labelledby="phase-2" id="scene-2" aria-hidden="true">
+                <h3>Магазин в Telegram</h3>
+                <ol>
+                  <li>Меню с фото и ценами</li>
+                  <li>Корзина и самовывоз</li>
+                  <li>Заказ для бариста</li>
+                </ol>
+                <div>Разработка <b data-term>3–7 дней</b></div>
+                <div>Ориентир <strong data-cost>от 8 000 ₽</strong></div>
+                <a class="cafe-action" href="./prices.html?service=miniapps#calculator">Рассчитать свой проект <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+              </div>
+
+              <div class="scene cafe-shop" role="tabpanel" aria-labelledby="phase-3" id="coffee-menu" aria-hidden="true">
+                <div data-cart>
+                  <div class="cafe-info">
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Самовывоз через 10 минут</span>
+                    <div class="compare-labels" hidden><span>Прототип</span><span>Готовый интерфейс</span></div>
+                  </div>
+                  <div class="drink-images">
+                    <div class="sketches" aria-hidden="true">
+                      <svg viewBox="0 0 160 148" fill="none" stroke="currentColor">
+                        <ellipse pathLength="1" cx="70" cy="68" rx="54" ry="40"/>
+                        <path pathLength="1" d="M16 68Q22 132 68 132Q116 135 124 68M122 78C163 78 151 121 105 111M120 85C151 83 138 110 112 104"/>
+                        <ellipse pathLength="1" cx="70" cy="68" rx="50" ry="36" opacity=".55"/>
+                        <g transform="rotate(32 70 68)" stroke-linecap="round">
+                          <path pathLength="1" d="M70 95Q67 54 70 52C57 45 68 38 70 44C74 37 85 45 70 52"/>
+                          <path pathLength="1" d="M65 57Q41 52 54 44Q53 49 65 57ZM75 57Q99 52 86 44Q87 49 75 57ZM65 65Q39 61 46 49Q48 56 65 65ZM75 65Q101 61 94 49Q92 56 75 65Z"/>
+                          <path pathLength="1" d="M65 73Q32 70 39 56Q41 64 65 73ZM75 73Q108 70 101 56Q99 64 75 73ZM65 81Q34 80 37 68Q39 73 65 81ZM75 81Q106 80 103 68Q101 73 75 81Z"/>
+                          <path pathLength="1" d="M69 90Q44 88 41 79Q51 85 69 90Q89 85 99 79Q96 88 69 90Z"/>
+                        </g>
+                      </svg>
+                      <svg viewBox="0 0 160 148" fill="none" stroke="currentColor">
+                        <ellipse pathLength="1" cx="80" cy="32" rx="46" ry="22"/>
+                        <ellipse pathLength="1" cx="80" cy="32" rx="42" ry="19" opacity=".6"/>
+                        <path pathLength="1" d="M34 32L40 119C46 143 114 143 120 119L126 32M35 44C46 73 114 73 125 44M40 107C45 132 115 132 120 107M40 114C45 139 115 139 120 114"/>
+                        <path pathLength="1" d="M38 43L44 110M43 46L49 115M49 49L54 118M56 51L60 120M63 53L66 122M71 54L73 124M80 54V124M89 54L87 124M97 53L94 122M104 51L100 120M111 49L106 118M117 46L111 115M122 43L116 110" opacity=".68"/>
+                        <path pathLength="1" d="M48 30Q64 12 99 22M74 42Q104 44 112 30" opacity=".6"/>
+                      </svg>
+                    </div>
+                    <div class="drink-photos" aria-hidden="true">
+                      <img src="./assets/img/coffee/white.webp" alt="" aria-hidden="true" fetchpriority="low" width="640" height="640">
+                      <img src="./assets/img/coffee/raf.webp" alt="" aria-hidden="true" fetchpriority="low" width="640" height="640">
+                    </div>
+                    <div class="compare" hidden>
+                      <input type="range" min="0" max="100" value="50" aria-label="Сравнить прототип с готовым интерфейсом">
+                      <i aria-hidden="true"><svg viewBox="0 0 28 20"><path pathLength="1" d="M10 5L5 10L10 15M18 5L23 10L18 15" fill="none" stroke="currentColor" stroke-width="2"/></svg></i>
+                    </div>
+                  </div>
+                  <div class="drinks">
+                    <div class="drink" data-price="240">
+                      <b>Флэт уайт</b>
+                      <small>250 мл <span>·</span> 240 ₽</small>
+                      <div class="dose">
+                        <button type="button" aria-label="Убрать один — Флэт уайт">−</button>
+                        <output>1</output>
+                        <button type="button" aria-label="Добавить один — Флэт уайт">+</button>
+                      </div>
+                    </div>
+                    <div class="drink" data-price="280">
+                      <b>Ванильный раф</b>
+                      <small>350 мл <span>·</span> 280 ₽</small>
+                      <div class="dose">
+                        <button type="button" aria-label="Убрать один — Ванильный раф">−</button>
+                        <output>1</output>
+                        <button type="button" aria-label="Добавить один — Ванильный раф">+</button>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="cafe-action" data-order><span>В корзину</span><b data-total aria-hidden="true">520 ₽</b></button>
+                </div>
+                <div class="ticket" aria-hidden="true">
+                  <div class="ticket-head">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path pathLength="1" d="M9 16l5 5 9-10"/></svg>
+                    <h3>Самовывоз<br>через 10 минут</h3>
+                  </div>
+                  <div class="ticket-lines" role="status"></div>
+                  <div class="ticket-total">Итого <b></b></div>
+                  <p>Это демо. Заказ не отправлен.</p>
+                  <button type="button" class="cafe-action" data-edit>Изменить заказ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-nav">
+          <button type="button" data-prev aria-label="Предыдущий этап" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          <div aria-live="polite" aria-atomic="true"><span data-position>01 / 05</span><strong data-title>Бриф</strong></div>
+          <button type="button" data-next aria-label="Следующий этап"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        </div>
+        <p class="flow-caption"></p>
+      </div>
+      <details class="qa" hidden>
+        <summary>Проверка корзины <span data-count>4 теста</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+        <ul>
+          <li>Два разных напитка <b></b></li>
+          <li>Убрали раф <b></b></li>
+          <li>Два флэт уайта <b></b></li>
+          <li>Пустая корзина <b></b></li>
+        </ul>
+        <p role="status" data-check-result></p>
+        <button type="button" data-run>Проверить ещё раз</button>
+      </details>
     </div>
   </div>
 </section>
+
 
 <section class="section" id="prices">
   <div class="container">
@@ -725,27 +834,23 @@
       <h2 class="h2" data-reveal>Почему с нами<br><em>спокойно</em></h2>
     </div>
 
-    <div class="principles" data-reveal>
-      <article class="principle">
-        <span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
-        <h3>Смета не растёт по ходу</h3>
+    <div class="promises">
+      <details open>
+        <summary><span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>Смета не растёт по ходу<svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
         <p>Считаем до старта и фиксируем в договорённости. Если задача меняется — сначала согласуем новую цену, потом делаем.</p>
-      </article>
-      <article class="principle">
-        <span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
-        <h3>Код и доступы — ваши</h3>
+      </details>
+      <details>
+        <summary><span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>Код и доступы — ваши<svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
         <p>Передаём исходники, домен, сервер и ботов. Вы не привязаны к нам и можете продолжить с любым подрядчиком.</p>
-      </article>
-      <article class="principle">
-        <span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
-        <h3>Срок называем честно</h3>
+      </details>
+      <details>
+        <summary><span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>Срок называем честно<svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
         <p>Лучше сказать «семь дней» и сделать за семь, чем обещать три и пропасть. Если срок сдвигается — предупреждаем заранее.</p>
-      </article>
-      <article class="principle">
-        <span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg></span>
-        <h3>Без агентского пафоса</h3>
+      </details>
+      <details>
+        <summary><span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg></span>Без агентского пафоса<svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
         <p>Не продаём «стратегию трансформации» там, где нужен бот за неделю. Говорим по-человечески и показываем результат.</p>
-      </article>
+      </details>
     </div>
   </div>
 </section>
@@ -905,11 +1010,12 @@
   <script src="./assets/js/config.js" defer></script>
   <script src="./assets/js/data.js" defer></script>
   <script src="./assets/js/effects.js" defer></script>
-  <script src="./assets/js/ui.js" defer></script>
+  <script src="./assets/js/ui.js?v=menu-2" defer></script>
   <script src="./assets/js/main.js" defer></script>
+  <script src="./assets/js/process.js" defer></script>
   <script type="importmap">
     { "imports": { "three": "./assets/js/vendor/three.module.js" } }
   </script>
-  <script type="module" src="./assets/js/metal.js"></script>
+  <script type="module" src="./assets/js/metal.js?v=visibility"></script>
 </body>
 </html>

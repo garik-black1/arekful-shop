@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="./assets/js/mini.js"></script>
 <script>
   document.documentElement.classList.add('js');
   if (new URLSearchParams(location.search).has('static')) {
@@ -43,6 +44,7 @@
 <link rel="stylesheet" href="./assets/css/pages.css?v=cards-01">
 <link rel="stylesheet" href="./assets/css/theme.css?v=cards-01">
 <link rel="stylesheet" href="./assets/css/metal.css">
+<link rel="stylesheet" href="./assets/css/mini.css">
 
 <script type="application/ld+json">
 {
@@ -159,7 +161,7 @@
   </div>
 </header>
 
-<div class="menu" id="mobile-menu" data-menu aria-hidden="true">
+<div class="menu" id="mobile-menu" data-menu role="dialog" aria-modal="true" aria-label="Меню сайта" inert aria-hidden="true">
   <div class="menu__top">
     <span class="menu__label">Навигация</span>
     <button class="menu__close" type="button" data-menu-close aria-label="Закрыть меню">
@@ -402,11 +404,11 @@
   <script src="./assets/js/config.js" defer></script>
   <script src="./assets/js/data.js" defer></script>
   <script src="./assets/js/effects.js" defer></script>
-  <script src="./assets/js/ui.js" defer></script>
+  <script src="./assets/js/ui.js?v=menu-2" defer></script>
   <script src="./assets/js/main.js" defer></script>
   <script type="importmap">
     { "imports": { "three": "./assets/js/vendor/three.module.js" } }
   </script>
-  <script type="module" src="./assets/js/metal.js"></script>
+  <script type="module" src="./assets/js/metal.js?v=visibility"></script>
 </body>
 </html>

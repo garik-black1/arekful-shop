@@ -110,7 +110,7 @@
 
     let mixer = null;
     let ready = false;
-    let running = !reduce.matches;
+    let frameId = 0;
     let onScreen = true;
 
     const loader = new GLTFLoader();
@@ -162,7 +162,7 @@
         stage.classList.remove('is-fallback');
         if (status) status.textContent = reduce.matches ? 'STATIC' : 'LIVE';
 
-        if (reduce.matches) renderer.render(scene, camera);
+        syncAnimation();
       },
       undefined,
       (err) => fail(err)
@@ -268,7 +268,7 @@
       camera.aspect = w / h;
       camera.position.z = w < 520 ? 7.0 : 6.2;
       camera.updateProjectionMatrix();
-      if (!running) renderer.render(scene, camera);
+      if (reduce.matches && onScreen && ready) renderer.render(scene, camera);
     };
 
     if (window.ResizeObserver) {
@@ -282,6 +282,7 @@
       new IntersectionObserver(
         (entries) => {
           onScreen = entries[0].isIntersecting;
+          syncAnimation();
         },
         { threshold: 0.04 }
       ).observe(stage);
@@ -289,17 +290,25 @@
 
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
+      ready = false;
+      syncAnimation();
       fail('context lost');
     });
 
     const clock = new THREE.Clock();
     let elapsed = 0;
 
-    function frame() {
-      requestAnimationFrame(frame);
-      const dt = Math.min(clock.getDelta(), 0.05);
-      if (!running || !onScreen || document.hidden || !ready) return;
+    function syncAnimation() {
+      cancelAnimationFrame(frameId);
+      if (!ready || !onScreen || document.hidden) return;
+      if (status) status.textContent = reduce.matches ? 'STATIC' : 'LIVE';
+      if (reduce.matches) renderer.render(scene, camera);
+      else frameId = requestAnimationFrame(frame);
+    }
 
+    function frame() {
+      frameId = requestAnimationFrame(frame);
+      const dt = Math.min(clock.getDelta(), 0.05);
       elapsed += dt;
       mixer && mixer.update(dt);
 
@@ -322,7 +331,8 @@
       renderer.render(scene, camera);
     }
 
-    if (!reduce.matches) frame();
-    else renderer.render(scene, camera);
+    document.addEventListener('visibilitychange', syncAnimation);
+    reduce.addEventListener('change', syncAnimation);
+    syncAnimation();
   })();
 })();
