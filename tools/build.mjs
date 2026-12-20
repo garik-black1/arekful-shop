@@ -93,9 +93,10 @@ async function main() {
         canonical,
         ogImage: `${site.url}${site.ogImage}`,
         page: page.nav,
-        portfolioStyles: ['home', 'portfolio'].includes(page.nav)
-          ? '\n<link rel="stylesheet" href="./assets/css/portfolio.css">'
-          : '',
+        cardStyles: [
+          ...(['home', 'portfolio'].includes(page.nav) ? ['portfolio'] : []),
+          ...(['home', 'portfolio', 'services'].includes(page.nav) ? ['card-type'] : []),
+        ].map(name => '\n<link rel="stylesheet" href="./assets/css/' + name + '.css">').join(''),
         year,
         siteName: site.name,
         themeColor: site.themeColor,
