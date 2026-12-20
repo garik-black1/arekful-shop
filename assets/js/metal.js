@@ -1,4 +1,4 @@
-/* Restored liquid chrome hero: Blender GLB + Three.js orbits and morph animation. */
+/* Liquid chrome hero with a matching first-frame preview. */
 (() => {
   const stage = document.querySelector('[data-metal]');
   if (!stage) return;
@@ -8,6 +8,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const fail = (reason) => {
+    stage.classList.remove('is-ready');
     stage.classList.add('is-fallback');
     if (status) status.textContent = 'STATIC';
     if (window.console && reason) console.warn('[metal]', reason);
@@ -56,220 +57,152 @@
     renderer.toneMappingExposure = 1.18;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
+    // Identical framing for the live scene and the transparent still.
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 60);
-    camera.position.set(0, 0, 6.2);
+    camera.position.z = 6.2;
+
+    const studio = new THREE.Scene();
+    studio.background = new THREE.Color(0x1b1d20);
+    // Feather one side of the light panels for a gradual roll-off on metal.
+    const strip = document.createElement('canvas');
+    strip.width = 128;
+    strip.height = 1;
+    const context = strip.getContext('2d');
+    const light = context.createLinearGradient(0, 0, strip.width, 0);
+    light.addColorStop(0, '#131619');
+    light.addColorStop(0.35, '#757575');
+    light.addColorStop(0.85, '#ffffff');
+    light.addColorStop(1, '#e5e5e5');
+    context.fillStyle = light;
+    context.fillRect(0, 0, strip.width, 1);
+    const gradient = new THREE.CanvasTexture(strip);
+    gradient.colorSpace = THREE.SRGBColorSpace;
+
+    function softbox(color, width, height, x, y, z, roll = 0) {
+      const panel = new THREE.Mesh(
+        new THREE.PlaneGeometry(width, height),
+        new THREE.MeshBasicMaterial({ color, map: gradient })
+      );
+      panel.position.set(x, y, z);
+      panel.lookAt(0, 0, 0);
+      panel.rotateZ(roll);
+      studio.add(panel);
+    }
+    softbox(0xffffff, 14, 5.2, -2, 5, 1, -0.28);
+    softbox(0xffffff, 4.6, 10, -5, -1, 1, -0.32);
+    softbox(0x727a81, 10, 4, 1, -5, 2, 0.2);
+    softbox(0xffffff, 3.2, 9, 5, 0, -2, 0.24);
+    softbox(0xc3fa3a, 2.4, 9, -1, 0, -5, -0.48);
+    softbox(0xffffff, 1.5, 8, 3, -2, 4, 0.15);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(studio, 0.065).texture;
+    pmrem.dispose();
+    gradient.dispose();
+    studio.children.forEach((panel) => {
+      panel.geometry.dispose();
+      panel.material.dispose();
+    });
 
-    const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0x040506);
-    const addPanel = (color, w, h, pos, rot) => {
-      const mesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(w, h),
-        new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
-      );
-      mesh.position.set(pos[0], pos[1], pos[2]);
-      mesh.rotation.set(rot[0], rot[1], rot[2]);
-      envScene.add(mesh);
-    };
-    addPanel(0xffffff, 9, 6, [0, 5, -1], [Math.PI / 2, 0, 0]);
-    addPanel(0xffffff, 6, 7, [-6, 0, 0], [0, Math.PI / 2, 0]);
-    addPanel(0xffffff, 6, 7, [6, 0, 0], [0, -Math.PI / 2, 0]);
-    addPanel(0xb7ff00, 5, 7, [0, 0, -6], [0, 0, 0]);
-    addPanel(0x9dff00, 4, 6, [5, -1, 3], [0, -Math.PI / 2, 0]);
-    addPanel(0xd9f7ff, 5, 4, [0, 2, 6], [0, Math.PI, 0]);
-
-    const envTexture = pmrem.fromScene(envScene, 0.05).texture;
-    scene.environment = envTexture;
-    scene.environmentIntensity = 1.25;
-
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x050607, 0.55));
-
-    const key = new THREE.DirectionalLight(0xffffff, 2.0);
-    key.position.set(4, 5, 6);
-    scene.add(key);
-
-    const green = new THREE.PointLight(0xb7ff00, 38, 16, 2);
-    green.position.set(-3.6, 1.4, 3.2);
-    scene.add(green);
-
-    const greenBack = new THREE.PointLight(0x9dff00, 26, 14, 2);
-    greenBack.position.set(2.8, -2.2, -2.4);
-    scene.add(greenBack);
-
-    const rim = new THREE.PointLight(0x6ee7ff, 18, 12, 2);
-    rim.position.set(2.4, 3.0, -2.0);
-    scene.add(rim);
+    // An open arc on a plane behind the full range of the sculpture's motion.
+    // A narrow strip keeps the stroke proportional on high-DPI screens and in the still.
+    const segments = 160;
+    const arc = new THREE.RingGeometry(0.996, 1.004, segments, 1, -0.65, 5.1);
+    const colors = [];
+    const tint = new THREE.Color(0xc7d5a0);
+    for (let i = 0; i < arc.attributes.position.count; i++) {
+      const t = (i % (segments + 1)) / segments;
+      const fade = THREE.MathUtils.smoothstep(Math.min(t, 1 - t), 0, 0.22);
+      colors.push(tint.r, tint.g, tint.b, fade);
+    }
+    arc.setAttribute('color', new THREE.Float32BufferAttribute(colors, 4));
+    const orbit = new THREE.Mesh(arc, new THREE.MeshBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.31,
+      depthWrite: false,
+      toneMapped: false,
+    }));
+    orbit.scale.set(2.26, 1.25, 1);
+    orbit.rotation.z = 0.38;
+    orbit.position.z = -1.85;
+    scene.add(orbit);
 
     const sculpt = new THREE.Group();
     scene.add(sculpt);
-
-    const orbitRoot = new THREE.Group();
-    scene.add(orbitRoot);
-
-    let mixer = null;
+    let mixer;
     let ready = false;
     let frameId = 0;
     let onScreen = true;
-
     const loader = new GLTFLoader();
-    loader.load(
-      './assets/models/liquid-chrome.glb',
-      (gltf) => {
+    loader.loadAsync('./assets/models/liquid-chrome.glb')
+      .then((gltf) => {
         const model = gltf.scene;
-        model.rotation.x = Math.PI / 2;
-
-        model.traverse((obj) => {
-          if (!obj.isMesh) return;
-          obj.frustumCulled = false;
-          const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
-          materials.forEach((mat) => {
-            if (!mat) return;
-            mat.metalness = 1;
-            mat.roughness = 0.08;
-            mat.color.set(0xdfe6ea);
-            mat.envMapIntensity = 1.5;
-            mat.needsUpdate = true;
-          });
-        });
-
-        const fit = new THREE.Group();
-        fit.add(model);
-        fit.updateMatrixWorld(true);
-
-        const box = new THREE.Box3().setFromObject(fit);
-        const center = box.getCenter(new THREE.Vector3());
-        const size = box.getSize(new THREE.Vector3());
-        model.position.sub(center);
-
-        const scale = 2.8 / Math.max(size.x, size.y, size.z);
-        fit.scale.setScalar(scale);
-        fit.rotation.z = 0.08;
-        sculpt.add(fit);
-
-        if (gltf.animations && gltf.animations.length) {
-          mixer = new THREE.AnimationMixer(model);
-          gltf.animations.forEach((clip) => {
-            const action = mixer.clipAction(clip);
-            action.setLoop(THREE.LoopRepeat, Infinity);
-            action.play();
-          });
+        const body = model.getObjectByName('LiquidChrome');
+        // Blender joined two extra spheres to the ribbon. Only draw the
+        // ribbon's original triangles, leaving its vertices and morphs intact.
+        const ribbonTriangles = 50178;
+        const joinedSphereTriangles = 2 * 40 * 19;
+        if (body.geometry.index.count === 3 * (ribbonTriangles + 2 * joinedSphereTriangles)) {
+          body.geometry.setDrawRange(0, ribbonTriangles * 3);
         }
+        const chrome = body.material;
+        chrome.metalness = 1;
+        chrome.roughness = 0.14;
+        chrome.color.set(0xf6f7fa);
+        chrome.envMapIntensity = 1.65;
 
+        model.getObjectByName('Droplet3').removeFromParent();
+        const large = model.getObjectByName('Droplet4');
+        const small = model.getObjectByName('Droplet5');
+        scene.add(large, small);
+        large.material = chrome;
+        small.material = chrome;
+        large.position.set(-1.29, 0.84, 0);
+        small.position.set(0.70, -1.24, 0);
+
+        model.rotation.set(Math.PI / 2, 0.08, 0);
+        model.scale.setScalar(1.15);
+        sculpt.add(model);
+        mixer = new THREE.AnimationMixer(model);
+        for (const clip of gltf.animations) {
+          mixer.clipAction(clip).setEffectiveWeight(0.35).play();
+        }
+        mixer.update(0);
         ready = true;
-        stage.classList.add('is-ready');
-        stage.classList.remove('is-fallback');
-        if (status) status.textContent = reduce.matches ? 'STATIC' : 'LIVE';
-
         syncAnimation();
-      },
-      undefined,
-      (err) => fail(err)
-    );
-
-    const satellites = [];
-    const orbitGroups = [];
-    const orbitSpecs = [
-      { rx: 2.05, rz: 1.16, tilt: 1.12, z: 0.15, speed: 0.13, count: mobile ? 34 : 74 },
-      { rx: 2.38, rz: 1.46, tilt: 1.24, z: -0.5, speed: -0.1, count: mobile ? 28 : 60 },
-      { rx: 1.82, rz: 0.94, tilt: 0.94, z: 0.8, speed: 0.08, count: mobile ? 24 : 50 },
-    ];
-
-    const satGeometry = new THREE.SphereGeometry(0.045, 24, 24);
-    const satMaterial = new THREE.MeshStandardMaterial({
-      color: 0xe8eef2,
-      metalness: 1,
-      roughness: 0.1,
-      envMapIntensity: 1.4,
-    });
-
-    orbitSpecs.forEach((spec, index) => {
-      const group = new THREE.Group();
-      group.rotation.x = spec.tilt;
-      group.rotation.z = spec.z;
-      orbitRoot.add(group);
-      orbitGroups.push(group);
-
-      const curve = new THREE.EllipseCurve(0, 0, spec.rx, spec.rz, 0, Math.PI * 2, false, 0);
-      const points = curve.getPoints(200).map((p) => new THREE.Vector3(p.x, 0, p.y));
-      const line = new THREE.LineLoop(
-        new THREE.BufferGeometry().setFromPoints(points),
-        new THREE.LineBasicMaterial({
-          color: 0xb7ff00,
-          transparent: true,
-          opacity: 0.42,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        })
-      );
-      group.add(line);
-
-      const positions = new Float32Array(spec.count * 3);
-      for (let i = 0; i < spec.count; i++) {
-        const a = Math.random() * Math.PI * 2;
-        const r = 0.98 + Math.random() * 0.06;
-        positions[i * 3] = Math.cos(a) * spec.rx * r;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 0.1;
-        positions[i * 3 + 2] = Math.sin(a) * spec.rz * r;
-      }
-      const pgeo = new THREE.BufferGeometry();
-      pgeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const particles = new THREE.Points(
-        pgeo,
-        new THREE.PointsMaterial({
-          color: 0xb7ff00,
-          size: mobile ? 0.03 : 0.022,
-          transparent: true,
-          opacity: 0.8,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-          sizeAttenuation: true,
-        })
-      );
-      group.add(particles);
-
-      for (let k = 0; k < 2; k++) {
-        const sat = new THREE.Mesh(satGeometry, satMaterial);
-        group.add(sat);
-        satellites.push({
-          mesh: sat,
-          rx: spec.rx,
-          rz: spec.rz,
-          angle: (index * 1.7 + k * Math.PI) % (Math.PI * 2),
-          speed: spec.speed * (k ? -1.2 : 1.6),
-        });
-      }
-    });
+      })
+      .catch(fail);
 
     let targetX = 0;
     let targetY = 0;
     let pointerX = 0;
     let pointerY = 0;
+    let elapsed = 0;
+    let lastTime = 0;
 
-    stage.addEventListener(
-      'pointermove',
-      (event) => {
-        const rect = stage.getBoundingClientRect();
-        targetX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-        targetY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-      },
-      { passive: true }
-    );
+    stage.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || reduce.matches) return;
+      const rect = stage.getBoundingClientRect();
+      targetX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      targetY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    }, { passive: true });
     stage.addEventListener('pointerleave', () => {
-      targetX = 0;
-      targetY = 0;
+      targetX = targetY = 0;
     });
 
-    const resize = () => {
-      const w = Math.max(1, stage.clientWidth);
-      const h = Math.max(1, stage.clientHeight);
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.position.z = w < 520 ? 7.0 : 6.2;
-      camera.updateProjectionMatrix();
-      if (reduce.matches && onScreen && ready) renderer.render(scene, camera);
-    };
+    function render() {
+      sculpt.rotation.y = -0.46 + pointerX * 0.095 + Math.sin(elapsed * 0.45) * 0.018;
+      sculpt.rotation.x = -0.1 + pointerY * 0.06;
+      renderer.render(scene, camera);
+    }
+
+    function resize() {
+      const size = Math.max(1, stage.clientWidth);
+      renderer.setSize(size, size, false);
+      if (ready && onScreen) render();
+    }
 
     if (window.ResizeObserver) {
       new ResizeObserver(resize).observe(stage);
@@ -279,13 +212,10 @@
     resize();
 
     if (window.IntersectionObserver) {
-      new IntersectionObserver(
-        (entries) => {
-          onScreen = entries[0].isIntersecting;
-          syncAnimation();
-        },
-        { threshold: 0.04 }
-      ).observe(stage);
+      new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        syncAnimation();
+      }).observe(stage);
     }
 
     canvas.addEventListener('webglcontextlost', (event) => {
@@ -295,44 +225,32 @@
       fail('context lost');
     });
 
-    const clock = new THREE.Clock();
-    let elapsed = 0;
-
     function syncAnimation() {
       cancelAnimationFrame(frameId);
       if (!ready || !onScreen || document.hidden) return;
+      if (reduce.matches) {
+        targetX = targetY = pointerX = pointerY = elapsed = 0;
+        mixer.setTime(0);
+      }
+      render();
+      stage.classList.add('is-ready');
       if (status) status.textContent = reduce.matches ? 'STATIC' : 'LIVE';
-      if (reduce.matches) renderer.render(scene, camera);
-      else frameId = requestAnimationFrame(frame);
+      lastTime = performance.now();
+      if (!reduce.matches) frameId = requestAnimationFrame(frame);
     }
 
-    function frame() {
-      frameId = requestAnimationFrame(frame);
-      const dt = Math.min(clock.getDelta(), 0.05);
+    function frame(time) {
+      const dt = THREE.MathUtils.clamp((time - lastTime) / 1000, 0, 0.05);
+      lastTime = time;
       elapsed += dt;
-      mixer && mixer.update(dt);
-
-      pointerX += (targetX - pointerX) * 0.055;
-      pointerY += (targetY - pointerY) * 0.055;
-
-      sculpt.rotation.y = -0.28 + pointerX * 0.42 + Math.sin(elapsed * 0.22) * 0.05;
-      sculpt.rotation.x = -0.05 + pointerY * 0.24;
-      orbitRoot.rotation.y = pointerX * 0.08;
-
-      orbitGroups.forEach((group, i) => {
-        group.rotation.y += dt * (i % 2 ? -0.025 : 0.018);
-      });
-
-      satellites.forEach((sat) => {
-        sat.angle += dt * sat.speed;
-        sat.mesh.position.set(Math.cos(sat.angle) * sat.rx, 0, Math.sin(sat.angle) * sat.rz);
-      });
-
-      renderer.render(scene, camera);
+      mixer.update(dt * 0.4);
+      pointerX = THREE.MathUtils.damp(pointerX, targetX, 4, dt);
+      pointerY = THREE.MathUtils.damp(pointerY, targetY, 4, dt);
+      render();
+      frameId = requestAnimationFrame(frame);
     }
 
     document.addEventListener('visibilitychange', syncAnimation);
     reduce.addEventListener('change', syncAnimation);
-    syncAnimation();
   })();
 })();
