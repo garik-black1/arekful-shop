@@ -1,13 +1,19 @@
 /* Liquid chrome hero */
 .metal-stage {
   position: relative;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .metal-glow {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 48%, rgba(183, 199, 205, .09), transparent 66%);
+  inset: -14% -24%;
+  background:
+    radial-gradient(ellipse 29% 3% at 51% 87%, #020304bd, transparent),
+    radial-gradient(ellipse 34% 10% at 52% 86%, #858e7630, transparent),
+    radial-gradient(ellipse 39% 38% at 41% 39%, #b8cfdb27, transparent),
+    radial-gradient(ellipse 36% 40% at 61% 58%, #b4c68a10, transparent);
   pointer-events: none;
 }
 
@@ -20,6 +26,8 @@
   pointer-events: none;
 }
 
+.metal-stage.is-ready { cursor: grab; }
+.metal-stage.is-ready:active { cursor: grabbing; }
 .metal-canvas,
 .metal-stage.is-ready .metal-fallback { opacity: 0; }
 .metal-stage.is-ready .metal-canvas { opacity: 1; }
