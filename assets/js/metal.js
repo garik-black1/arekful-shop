@@ -40,7 +40,7 @@ function mount(THREE, canvas, gl, reduce, ribbon, atlas) {
   const poseA = new THREE.Matrix3(), poseB = new THREE.Matrix3();
   const material = new THREE.ShaderMaterial({
     uniforms: {
-      studio: { value: atlas },
+      studio: { value: atlas }, shine: { value: 0 },
       a: { value: poseA }, b: { value: poseB }, pose: { value: 7 }
     },
     vertexShader: `
@@ -59,6 +59,7 @@ function mount(THREE, canvas, gl, reduce, ribbon, atlas) {
     `,
     fragmentShader: `
       uniform sampler2D studio;
+      uniform float shine;
       uniform float pose;
       varying vec2 uvA, uvB;
       void main() {
@@ -67,7 +68,7 @@ function mount(THREE, canvas, gl, reduce, ribbon, atlas) {
         float f = fract(pose);
         vec2 weights = vec2((1.-f)*l.a, f*r.a);
         vec3 color = (l.rgb*weights.x + r.rgb*weights.y) / max(.001, weights.x+weights.y);
-        gl_FragColor = vec4(color,1.);
+        gl_FragColor = vec4(color * (1. + shine), 1.);
         #include <colorspace_fragment>
       }
     `
@@ -98,87 +99,107 @@ function mount(THREE, canvas, gl, reduce, ribbon, atlas) {
   });
   const pointer = new THREE.Vector2();
   const target = new THREE.Vector2();
-  let active = true, lost = false, frame = 0, last = 0, time = 0, pulse = 0, tap = 0;
-  let down;
+  const clamp = THREE.MathUtils.clamp;
+  let active = true, lost = false, frame = 0, last = 0, next = 0, time = 0;
+  let down = null, pressure = 0, impulse = 0, velocity = 0;
+
   function draw() {
-    const sweep = Math.sin(Math.PI * Math.min(1, time / 3.6)) ** 2;
-    const turn = THREE.MathUtils.clamp(pointer.x + pulse * .53 - sweep * .45, -1, 1);
+    // Let each movement breathe independently. Never project past the baked views.
+    const lift = Math.sin(time * 1.03);
+    const drift = .19 * Math.sin(time * .79) + .065 * Math.sin(time * 1.27);
+    const lean = pointer.x * .98 + impulse;
+    const turn = clamp(lean + drift * (1 - Math.min(1, Math.abs(lean))), -1, 1);
+    const roll = .037 * Math.sin(time * .91) - .107 * pointer.y - impulse * .092;
     const pose = 7 + turn * 7;
     poseA.copy(poses[Math.floor(pose)]);
     poseB.copy(poses[Math.min(14, Math.floor(pose) + 1)]);
     material.uniforms.pose.value = pose;
-    ribbon.rotation.set(-.2, .16 + turn * .294, -.08 - pointer.y * .105 + sweep * .035, 'ZYX');
-    left.position.y = 1.94 + .18 * sweep + .16 * pointer.y;
-    right.position.x = 3.02 + .12 * Math.abs(pulse) - .1 * pointer.x;
+    material.uniforms.shine.value = .17 * Math.abs(impulse) + .07 * pressure;
+    ribbon.rotation.set(-.2, .16 + turn * .294, -.08 + clamp(roll, -.15, .15), 'ZYX');
+    ribbon.position.y = -.315 + .094 * lift - .055 * pressure;
+    ribbon.scale.setScalar(1 - .038 * pressure + .012 * Math.abs(impulse));
+
+    left.position.x = -2.72 + .10 * Math.sin(time * .69) - .16 * Math.abs(impulse);
+    left.position.y = 2.01 + .15 * Math.sin(time * 1.18) + .10 * pointer.y + .16 * pressure;
+    right.position.x = 3.16 + .08 * Math.sin(time * .86) - .06 * pointer.x + .16 * Math.abs(impulse);
+    right.position.y = -3.02 - .09 * Math.sin(time * 1.32) - .12 * pressure;
     renderer.render(scene, camera);
   }
 
-  // Settle completely after the light pass. No idle frames outside the hero.
   function tick(now) {
-    frame = 0;
-    const dt = Math.min(.05, (now - last) / 1000);
+    frame = requestAnimationFrame(tick);
+    // Fewer GPU passes during slow drift. Restore full response on the first input.
+    if (now < next - 1) return;
+    const dt = clamp((now - last) / 1000, 0, .06);
     last = now;
     time += dt;
-    tap *= Math.exp(-5 * dt);
-    pulse = THREE.MathUtils.damp(pulse, tap, 12, dt);
-    pointer.lerp(target, 1 - Math.exp(-7 * dt));
+    const interacting = down || pressure > .002 || Math.abs(velocity) > .05 ||
+      Math.abs(impulse) > .005 || pointer.distanceToSquared(target) > .00001;
+    const interval = 1000 / (interacting ? 60 : 30);
+    next = Math.max(next + interval, now + interval * .5);
+
+    // Damped oscillator in seconds. Repeated taps add momentum without a pose jump.
+    const angle = 10 * dt, decay = Math.exp(-5.4 * dt);
+    const c = Math.cos(angle), s = Math.sin(angle);
+    const v = velocity;
+    velocity = decay * (v * c - impulse * s);
+    impulse = decay * (impulse * c + v * s);
+    pressure = THREE.MathUtils.damp(pressure, down ? 1 : 0, 15, dt);
+    pointer.lerp(target, 1 - Math.exp(-(down ? 14 : 8) * dt));
     draw();
-    if (time < 3.6 || Math.abs(pulse) > .001 || pointer.distanceToSquared(target) > .000001)
-      frame = requestAnimationFrame(tick);
   }
-  function wake() {
-    if (frame || !active || lost || reduce.matches || document.hidden) return;
-    last = performance.now();
-    frame = requestAnimationFrame(tick);
-  }
+
   function sync() {
     cancelAnimationFrame(frame);
     frame = 0;
-    if (reduce.matches || lost) {
-      stage.classList.remove('is-ready');
+    if (reduce.matches || lost) stage.classList.remove('is-ready');
+    if (!active || document.hidden || reduce.matches || lost) {
+      down = null;
+      pressure = velocity = impulse = 0;
+      pointer.set(0, 0);
+      target.set(0, 0);
       return;
     }
-    if (!active || document.hidden) return;
     const size = Math.min(1440, Math.round(stage.clientWidth * Math.min(2, Math.max(1.5, devicePixelRatio))));
-    renderer.setSize(size, size, false);
+    if (canvas.width !== size) renderer.setSize(size, size, false);
     draw();
     stage.classList.add('is-ready');
-    wake();
+    next = last = performance.now();
+    frame = requestAnimationFrame(tick);
   }
+
   function follow(e) {
-    if (reduce.matches || !e.isPrimary) return;
+    if (!frame || !e.isPrimary || (!down && e.pointerType !== 'mouse')) return;
     const rect = stage.getBoundingClientRect();
     target.set(
       (e.clientX - rect.left) * 2 / rect.width - 1,
       (e.clientY - rect.top) * 2 / rect.height - 1
     ).clampScalar(-1, 1);
-    wake();
+    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 9) down.dragged = true;
+    next = Math.min(next, last + 1000 / 60);
   }
-  function settle() {
+  function release() {
+    down = null;
     target.set(0, 0);
-    wake();
+    next = Math.min(next, last + 1000 / 60);
   }
   stage.addEventListener('pointermove', follow, { passive: true });
   stage.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || reduce.matches) return;
-    down = { x: e.clientX, y: e.clientY };
+    if (!frame || !e.isPrimary || e.button !== 0) return;
+    down = { x: e.clientX, y: e.clientY, dragged: false };
     follow(e);
   }, { passive: true });
-  function release() {
-    down = null;
-    settle();
-  }
   stage.addEventListener('pointerleave', release);
   stage.addEventListener('pointercancel', release);
   stage.addEventListener('pointerup', e => {
-    if (!e.isPrimary || reduce.matches) return;
-    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 9) {
-      // A quick tap has no sustained pointer position. Give it a short turn of its own.
-      tap = target.x < 0 ? -1.7 : 1.7;
-      wake();
+    if (!down || !e.isPrimary) return;
+    follow(e);
+    if (!down.dragged) {
+      const direction = target.x < 0 ? -1 : 1;
+      velocity = clamp(velocity + direction * 1.64, -1.85, 1.85);
     }
     down = null;
-    if (e.pointerType !== 'mouse') settle();
+    if (e.pointerType !== 'mouse') release();
   });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; sync(); });
   canvas.addEventListener('webglcontextrestored', () => { lost = false; sync(); });
