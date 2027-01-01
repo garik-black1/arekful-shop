@@ -1,135 +1,118 @@
-// Decorative service strip. One measured group is exactly one loop.
+// A single row when all services fit. Otherwise move at a constant 25 CSS px/s.
 (() => {
   const band = document.querySelector('.marquee');
-  if (!band || document.documentElement.classList.contains('is-static') ||
-      !band.animate || !window.ResizeObserver || !window.IntersectionObserver) return;
+  if (!band || !window.ResizeObserver) return;
 
+  const viewport = band.querySelector('.marquee__window');
   const track = band.querySelector('.marquee__track');
   const group = track.firstElementChild;
+  const button = band.querySelector('.marquee__pause');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const loader = document.querySelector('[data-preloader]');
-  let ready = !loader || loader.classList.contains('is-done');
-  const speed = 31; // CSS pixels per second
-  let loop, width = 0, visible = false, held = null;
-  let frame, lastTime, lastY, rate = 1, boost = 0;
+  const canMove = track.animate && window.IntersectionObserver &&
+    !document.documentElement.classList.contains('is-static');
+  const speed = 25;
+  let loop, visible = false, started = false, paused = false, held = false;
+  let timer, frame, rate = 0;
 
-  function measure() {
-    if (reduce.matches) return;
-    const size = group.getBoundingClientRect().width;
-    if (!size) return;
-    // Keep an extra group for the portion translating past the left edge.
-    const count = Math.ceil(band.clientWidth / size) + 1;
-    while (track.childElementCount < count) track.append(group.cloneNode(true));
-    while (track.childElementCount > count) track.lastElementChild.remove();
-    if (size === width) return;
-
-    const progress = loop?.effect.getComputedTiming().progress || 0;
-    loop?.cancel();
-    width = size;
-    const duration = width / speed * 1000;
-    loop = track.animate([
-      { transform: 'translateX(0)' },
-      { transform: `translateX(-${width}px)` }
-    ], { duration, iterations: Infinity });
-    loop.currentTime = progress * duration;
-    loop.playbackRate = rate;
-    sync();
-  }
-
-  // At steady speed the compositor owns the loop. Only ease changes in rate here.
-  function easeRate(now) {
-    frame = 0;
-    const dt = Math.min(64, Math.max(1, now - lastTime));
-    lastTime = now;
-    boost *= Math.exp(-dt / 230);
-    if (boost < .01) boost = 0;
-    const target = held === null ? 1 + boost : 0;
-    rate += (target - rate) * (1 - Math.exp(-dt / (held === null ? 105 : 55)));
-    if (Math.abs(rate - target) < .01) rate = target;
-    loop.updatePlaybackRate(rate);
-    if (boost || rate !== target) frame = requestAnimationFrame(easeRate);
-    else band.classList.toggle('is-running', rate > 0);
-  }
-
-  function changeRate() {
-    if (!frame && loop && visible && !document.hidden) {
-      lastTime = performance.now();
-      frame = requestAnimationFrame(easeRate);
-    }
-  }
-
+  // Only the short acceleration uses JS. The loop itself runs on the compositor.
   function sync() {
-    const active = ready && !!loop && visible && !document.hidden;
-    band.classList.toggle('is-running', active && held === null);
-    if (!active) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      held = null;
-      boost = 0;
-      rate = 1;
-      loop?.pause();
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    if (!loop) return;
+    if (!visible || document.hidden || paused || held) {
+      loop.pause();
+      rate = 0;
       return;
     }
-    band.classList.add('is-entering');
-    lastY = scrollY;
-    loop.playbackRate = rate;
+    if (!started) {
+      timer = setTimeout(() => {
+        started = true;
+        sync();
+      }, 1000);
+      return;
+    }
+    const start = performance.now();
+    const initial = rate;
+    loop.playbackRate = initial;
     loop.play();
+    function ramp(now) {
+      const t = Math.min(1, Math.max(0, now - start) / 320);
+      rate = 1 - (1 - initial) * (1 - t) ** 3;
+      loop.updatePlaybackRate(rate);
+      if (t < 1) frame = requestAnimationFrame(ramp);
+    }
+    if (rate < 1) frame = requestAnimationFrame(ramp);
   }
 
-  function configure() {
-    band.classList.toggle('is-moving', !reduce.matches);
-    if (!reduce.matches) return measure();
+  function fit() {
+    const progress = loop?.effect.getComputedTiming().progress || 0;
     loop?.cancel();
     loop = null;
-    width = 0;
-    track.replaceChildren(group);
-    band.classList.remove('is-entering');
+    while (track.childElementCount > 1) track.lastElementChild.remove();
+
+    // Measure the natural width, including separators, after font and viewport changes.
+    band.classList.add('is-moving');
+    const width = group.getBoundingClientRect().width;
+    const full = width > 0 && width <= band.clientWidth - 24;
+    const moving = !!canMove && width > 0 && !full && !reduce.matches;
+    band.classList.toggle('is-full', full);
+    band.classList.toggle('is-moving', moving);
+    button.hidden = !moving;
+    if (moving) {
+      // An overflowing group needs exactly one copy to cover the seam.
+      const copy = group.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      track.append(copy);
+      const duration = width / speed * 1000;
+      loop = track.animate([
+        { transform: 'translateX(0)' },
+        { transform: `translateX(-${width}px)` }
+      ], { duration, iterations: Infinity });
+      loop.pause();
+      loop.currentTime = progress * duration;
+    }
     sync();
   }
 
-  band.addEventListener('pointerdown', e => {
-    if (!loop || !e.isPrimary || e.button !== 0) return;
-    held = e.pointerId;
-    band.setPointerCapture(held);
-    changeRate();
+  button.addEventListener('click', () => {
+    paused = !paused;
+    started = true;
+    button.classList.toggle('is-paused', paused);
+    button.setAttribute('aria-label', paused ? 'Продолжить движение' : 'Приостановить строку');
+    sync();
   });
-  function release(e) {
-    if (held !== e.pointerId) return;
-    held = null;
-    changeRate();
-  }
-  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    band.addEventListener(event, release);
-  }
-  window.addEventListener('scroll', () => {
-    if (!ready || !loop || !visible || document.hidden) return;
-    const delta = Math.abs(scrollY - lastY);
-    lastY = scrollY;
-    boost = Math.max(boost, Math.min(.55, delta / 45));
-    changeRate();
-  }, { passive: true });
-
-  const resize = new ResizeObserver(measure);
-  resize.observe(group);
-  resize.observe(band);
-  // Don't spend the one-time reflection behind the loader or on a sliver of the band.
-  if (!ready) {
-    const observer = new MutationObserver(() => {
-      if (!loader.classList.contains('is-done')) return;
-      observer.disconnect();
-      setTimeout(() => {
-        ready = true;
-        sync();
-      }, loader.classList.contains('is-ready') ? 540 : 0);
-    });
-    observer.observe(loader, { attributes: true, attributeFilter: ['class'] });
-  }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting &&
-      (entry.intersectionRatio >= .45 || band.classList.contains('is-entering'));
+  viewport.addEventListener('pointerdown', e => {
+    if (!loop || !e.isPrimary || e.button !== 0) return;
+    viewport.setPointerCapture(e.pointerId);
+    held = true;
     sync();
-  }, { threshold: [0, .45] }).observe(band);
+  });
+  function release() {
+    if (!held) return;
+    held = false;
+    sync();
+  }
+  viewport.addEventListener('lostpointercapture', release);
+  viewport.addEventListener('pointerup', release);
+  viewport.addEventListener('pointercancel', release);
   document.addEventListener('visibilitychange', sync);
-  reduce.addEventListener('change', configure);
-  configure();
+  reduce.addEventListener('change', fit);
+  if (canMove) {
+    let revealed = false;
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !revealed) {
+        revealed = true;
+        if (!reduce.matches) {
+          viewport.animate([{ opacity: 0 }, { opacity: 1 }],
+            { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
+        }
+      }
+      visible = entry.isIntersecting && (started || entry.intersectionRatio >= .5);
+      if (!visible) held = false;
+      sync();
+    }, { threshold: [0, .5] }).observe(band);
+  }
+  new ResizeObserver(fit).observe(band);
+  document.fonts.ready.then(fit);
+  fit();
 })();

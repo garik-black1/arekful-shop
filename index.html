@@ -40,9 +40,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/css/base.css">
-<link rel="stylesheet" href="./assets/css/components.css?v=band-1">
+<link rel="stylesheet" href="./assets/css/components.css?v=graphite-1">
 <link rel="stylesheet" href="./assets/css/pages.css?v=cards-01">
-<link rel="stylesheet" href="./assets/css/theme.css?v=band-1">
+<link rel="stylesheet" href="./assets/css/theme.css?v=graphite-1">
 <link rel="stylesheet" href="./assets/css/metal.css?v=metrics-1">
 <link rel="stylesheet" href="./assets/css/portfolio.css">
 <link rel="stylesheet" href="./assets/css/process.css">
@@ -233,22 +233,28 @@
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
+<div class="marquee" role="group" aria-label="Направления студии">
   <div class="marquee__window">
     <div class="marquee__track">
       <div class="marquee__group">
-        <span class="marquee__item">Telegram-боты</span>
+        <span class="marquee__item"><span>Telegram-боты</span><span class="marquee__short">Боты</span></span>
         <span class="marquee__item">Mini Apps</span>
         <span class="marquee__item">Сайты</span>
-        <span class="marquee__item">Автоматизация</span>
-        <span class="marquee__item">CRM</span>
-        <span class="marquee__item">AI-решения</span>
         <span class="marquee__item">Запись и кабинеты</span>
+        <span class="marquee__item">CRM</span>
+        <span class="marquee__item">Автоматизация</span>
+        <span class="marquee__item">AI-решения</span>
       </div>
     </div>
   </div>
+  <button type="button" class="marquee__pause" aria-label="Приостановить строку" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 5v14M15 5v14"/>
+      <path d="M7 4 20 12 7 20Z"/>
+    </svg>
+  </button>
 </div>
-<script defer src="./assets/js/marquee.js"></script>
+<script defer src="./assets/js/marquee.js?v=graphite-1"></script>
 
 <section class="section section--video" id="approach">
   <div class="container section-video__inner">
