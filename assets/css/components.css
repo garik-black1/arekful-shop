@@ -447,51 +447,90 @@ body[data-page="faq"] .nav__link[data-link="faq"]::after {
    -------------------------------------------------------------------------- */
 
 .marquee {
+  --band: 52px;
+  --space: clamp(18px, 2vw, 32px);
+  --fade: clamp(18px, 4vw, 84px);
   position: relative;
-  overflow: hidden;
-  background: var(--acid);
-  color: var(--ink);
-  border-block: 1px solid var(--ink);
-  padding: 15px 0;
   z-index: 2;
+  overflow: hidden;
+  height: var(--band);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
 }
 
-.marquee__track {
-  display: flex;
-  width: max-content;
-  animation: marquee 32s linear infinite;
-  will-change: transform;
+.marquee__window {
+  --edges: linear-gradient(90deg, transparent, black var(--fade), black calc(100% - var(--fade)), transparent);
+  -webkit-mask-image: var(--edges);
+  mask-image: var(--edges);
 }
 
-.marquee:hover .marquee__track { animation-play-state: paused; }
-
-.marquee__group {
+.marquee__track, .marquee__group, .marquee__item {
   display: flex;
   align-items: center;
   flex: none;
 }
 
+.marquee__track { width: max-content; }
 .marquee__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 28px;
-  padding-inline: 28px;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  height: var(--band);
+  gap: var(--space);
+  padding-left: var(--space);
+  font: 600 14px/1 var(--sans);
+  letter-spacing: .075em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .marquee__item::after {
-  content: "✳";
-  font-size: 15px;
-  color: var(--ink);
-  opacity: 0.65;
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c.8 7.2 5.8 12.2 13 13-7.2.8-12.2 5.8-13 13-.8-7.2-5.8-12.2-13-13C10.2 15.2 15.2 10.2 16 3Z' fill='none' stroke='%23070809' stroke-width='2'/%3E%3C/svg%3E");
 }
 
-@keyframes marquee {
-  to { transform: translateX(-50%); }
+@media (max-width: 900px) {
+  .marquee { --band: 48px; }
+  .marquee__item { font-size: 13px; }
+  .marquee__item::after { width: 18px; height: 18px; }
+}
+
+/* With motion disabled, center a single row of complete names. */
+.marquee:not(.is-moving) .marquee__track,
+.marquee:not(.is-moving) .marquee__group {
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee.is-moving:not(.is-entering) { opacity: 0; }
+  .marquee.is-entering { animation: band-open 450ms var(--ease) backwards; }
+  .marquee.is-entering .marquee__window { animation: band-ink 380ms 110ms var(--ease) backwards; }
+  .marquee.is-entering::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 31%, #ffffeb59, transparent 69%);
+    animation: band-light 950ms 140ms cubic-bezier(.25,.55,.35,1) both;
+    pointer-events: none;
+  }
+  .marquee.is-moving .marquee__item::after { animation: band-star 7s ease-in-out infinite paused; }
+  .marquee.is-running .marquee__item::after { animation-play-state: running; }
+}
+
+@keyframes band-open {
+  from { clip-path: inset(50% 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes band-ink { from { opacity: 0; } }
+@keyframes band-light {
+  from { transform: translateX(-80%); }
+  to { transform: translateX(80%); }
+}
+@keyframes band-star {
+  25% { transform: rotate(16deg); }
+  75% { transform: rotate(-16deg); }
 }
 
 /* --------------------------------------------------------------------------
