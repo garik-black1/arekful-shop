@@ -1205,7 +1205,21 @@ body::before {
   .video-stats { grid-template-columns: 1fr 1fr; }
   .video-stat { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 0; }
   .video-stat:nth-child(2n) { padding-left: 16px; border-left: 1px solid var(--line); }
-  .video-stat:last-child { border-bottom: 0; }
+
+  /* One gap between the last metric and the services heading. */
+  #approach, #approach .section-video__inner { padding-bottom: 0; }
+  #services { padding-top: 40px; }
+  #services .section__head { row-gap: 12px; margin-bottom: 22px; }
+  #services .section__head .label { margin-bottom: 0; }
+  #services .section__aside { margin-top: 0; }
+
+  /* The entire seven-card grid shares one reveal target on desktop. */
+  #services .section__head .h2,
+  #services .svc-grid {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 
   .section--video { min-height: 0; }
 
