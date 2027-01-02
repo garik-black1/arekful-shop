@@ -63,17 +63,28 @@
 </div>
 <script defer src="./assets/js/marquee.js?v=graphite-1"></script>
 
+<script defer src="./assets/js/approach.js"></script>
 <section class="section section--video" id="approach">
+  <svg class="approach-art" aria-hidden="true" focusable="false" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+    <image href="./assets/img/photos/approach-module.webp" width="600" height="400"/>
+    <g transform="matrix(2.85 -.73 1.65 1.68 265 76)" fill="none">
+      <path id="approach-mark" d="M16 3c.8 7.2 5.8 12.2 13 13-7.2.8-12.2 5.8-13 13-.8-7.2-5.8-12.2-13-13C10.2 15.2 15.2 10.2 16 3Z"/>
+      <use href="#approach-mark" stroke="#b1b8c2" opacity=".65" transform="translate(-.3 .85)" stroke-width="1.25"/>
+      <use href="#approach-mark" stroke="#101214" stroke-width="1.19"/>
+    </g>
+    <path class="approach-shine" d="M147 13 L216 115 Q246 166 330 149 L600 81" stroke="#fff" pathLength="100"
+          stroke-width="2.3" stroke-dasharray="14 110" stroke-linecap="round" fill="none" opacity="0"/>
+  </svg>
   <div class="container section-video__inner">
     <p class="label"><span class="label__dot label__dot--clay"></span>01 / Подход</p>
-    <h2 class="video-title" data-reveal>Не «сайт ради галочки»,<br>а <em>рабочий инструмент</em></h2>
+    <h2 class="video-title">Не «сайт ради галочки»,<br>а <em>рабочий инструмент</em></h2>
     <p class="video-lead">Принимает заявки, записывает клиентов, считает, напоминает и разгружает вас. Без агентского пафоса, скрытых доплат и «уточним по ходу».</p>
 
-    <div class="video-stats" data-reveal>
-      <div class="video-stat"><b>6–20</b><span>тыс. ₽ — рабочий диапазон проекта</span></div>
-      <div class="video-stat"><b>03</b><span>дня — самый быстрый запуск</span></div>
-      <div class="video-stat"><b>100%</b><span>фиксированная смета после брифа</span></div>
-      <div class="video-stat"><b>30</b><span>дней гарантии после сдачи</span></div>
+    <div class="video-stats" role="list">
+      <div class="video-stat" role="listitem"><b>6–20</b><span>тыс. ₽ — рабочий диапазон проекта</span></div>
+      <div class="video-stat" role="listitem"><b>03</b><span>дня — самый быстрый запуск</span></div>
+      <div class="video-stat" role="listitem"><b>100%</b><span>фиксированная смета после брифа</span></div>
+      <div class="video-stat" role="listitem"><b>30</b><span>дней гарантии после сдачи</span></div>
     </div>
   </div>
 </section>
